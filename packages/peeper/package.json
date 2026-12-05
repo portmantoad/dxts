@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Peeper: single-screen visual lint, component stress tests, attention clutter, first-click, design tokens and screen critique",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/portmantoad/dxts.git",
+    "directory": "packages/peeper"
+  },
+  "homepage": "https://github.com/portmantoad/dxts/tree/main/packages/peeper#readme",
+  "bugs": {
+    "url": "https://github.com/portmantoad/dxts/issues"
+  },
   "publishConfig": {
     "access": "public",
     "exports": {

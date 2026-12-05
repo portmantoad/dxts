@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "dxts (Drew's eXperience Testing Suite): cardshark, peeper, and homunculus with one setup command",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/portmantoad/dxts.git",
+    "directory": "packages/dxts"
+  },
+  "homepage": "https://github.com/portmantoad/dxts/tree/main/packages/dxts#readme",
+  "bugs": {
+    "url": "https://github.com/portmantoad/dxts/issues"
+  },
   "publishConfig": {
     "access": "public",
     "exports": {

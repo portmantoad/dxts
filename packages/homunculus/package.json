@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Homunculus: agent-based persona usability playtests under limits enforced in code",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/portmantoad/dxts.git",
+    "directory": "packages/homunculus"
+  },
+  "homepage": "https://github.com/portmantoad/dxts/tree/main/packages/homunculus#readme",
+  "bugs": {
+    "url": "https://github.com/portmantoad/dxts/issues"
+  },
   "publishConfig": {
     "access": "public",
     "exports": {

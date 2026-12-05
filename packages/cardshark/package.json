@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "CardShark: pre-UI information architecture, card sorting, tree tests, screen flows and paper tests",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/portmantoad/dxts.git",
+    "directory": "packages/cardshark"
+  },
+  "homepage": "https://github.com/portmantoad/dxts/tree/main/packages/cardshark#readme",
+  "bugs": {
+    "url": "https://github.com/portmantoad/dxts/issues"
+  },
   "publishConfig": {
     "access": "public",
     "exports": {
