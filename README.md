@@ -34,13 +34,17 @@ Every replay shows the arithmetic. This is the turn in the image above:
 
 ```text
 Turn 14 · 81.5 s · Patience 12/18
-You can read: [1] "Marguerite Laurent"  [8] "m.laurent@example.test"  [21] "March 2021" …
-“My old email is shown here under Your details. Maybe clicking on it lets me change it.”
+You can read: [1] "Marguerite Laurent"  [8] "m.laurent@example.test"  …
+“My old email is shown here under Your details.
+ Maybe clicking on it lets me change it.”
 click [8]  →  nothing changed (dead click, −1 Patience)
 
 noticing #change-email: 0 % chance
-  65 to start, −32.1 at 12.9° from the nearest fixation, −30.2 contrast 2.5:1,
-  −10 salience (0th percentile in view), −10 the profile's eyesight
+  65 to start
+  −32.1  12.9° from the nearest fixation
+  −30.2  contrast 2.5:1
+  −10    salience, 0th percentile in view
+  −10    the profile's eyesight
 ```
 
 ## Does it catch what it should?
@@ -78,12 +82,12 @@ screen reader), a snapshot agent (an AI agent reading accessibility snapshots), 
 on-screen keyboard. A model drafts user archetypes and goals from your project; you prune them.
 
 ```mermaid
-flowchart LR
-  agent["Coding agent<br/>(Claude Code, Codex, Gemini, Cursor)"] -- MCP --> tools["cardshark · peeper · homunc"]
-  tools --> director["Director<br/>(deterministic)"]
-  director -- Playwright --> app["Your app<br/>(local or staging)"]
-  director --> perceive["perceive<br/>scanpaths · legibility · clock"]
-  director -- "what the persona sees" --> runner["Runner, in a clean room<br/>claude · codex · gemini CLIs<br/>or API with a budget cap"]
+flowchart TB
+  agent["Coding agent: Claude Code, Codex, Gemini, Cursor"] -- MCP --> director
+  director["cardshark · peeper · homunc<br/>Director, deterministic"]
+  director -- Playwright --> app["Your app, local or staging"]
+  director <--> perceive["perceive: scanpaths, legibility, clock"]
+  director -- "what the persona sees" --> runner["Runner in a clean room:<br/>claude, codex or gemini CLI, or an API with a budget cap"]
   runner -- "next action" --> director
   director --> out["findings.json · handoff · replays"]
 ```
