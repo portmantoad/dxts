@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Copy – Test</title><link rel="stylesheet" href="/fixtures/shared/app.css"><style>body { font-size: 18px; margin: 24px }</style></head>
+<body>
+<h1>Last sit</h1>
+<button type="button" class="copy" onclick="navigator.clipboard.writeText('What came up').then(() => (this.textContent = 'Copied'), () => (this.textContent = 'Copy failed'))">Copy text</button>
+</body>
+</html>

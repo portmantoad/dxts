@@ -1,0 +1,17 @@
+# Its goals are the fixture ids; each runs on both twins.
+id: returning-customer
+report:
+  name: Returning customer
+  bio: Orders prints a few times a year and keeps family albums on the site.
+  basis: written by hand for the fixtures, Oct 2026
+context: Orders prints a few times a year and keeps family albums here. Knows roughly how the site works.
+domainKnowledge: 1
+knowledge:
+  familiar: [email, account, prints, album, order, delivery]
+  unfamiliar: []
+  habits:
+    - { text: expects settings under My account, lookFirst: top-right }
+timePressure: 1
+profile: { name: Marguerite Laurent, email: m.laurent@example.test, address: '4 Mill Lane, Hollins', postcode: ab12cd }
+goals: [perception, position, comprehension, input-lost, unnamed-icon, tab-order, focus-style, competing-link, weak-scent, competing-heading]
+source: manual

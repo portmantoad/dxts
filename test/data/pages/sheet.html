@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Sheet – Test</title>
+<style>
+  body { font: 16px Arial; margin: 24px; color: #111; background: #fff }
+  [data-component] { margin: 0 0 16px; }
+  .bare:focus { outline: none }
+  .box { width: 200px; border: 1px solid #555; padding: 4px }
+  .nowrap { white-space: nowrap }
+  [role=menu] { border: 1px solid #555; padding: 4px; width: 160px }
+  [role=menuitem]:focus, [role=slider]:focus { outline: 2px solid #b00 }
+  [role=slider] { display: inline-block; width: 160px; height: 16px; background: #ddd }
+</style></head>
+<body>
+<!-- One planted fault per check; ?fixed is the twin without them. -->
+<div data-component="button" data-state="default"><button id="plain" class="">Save</button></div>
+<div data-component="icon button"><button id="icon"><svg width="16" height="16" aria-hidden="true"><path d="M2 2 L14 14"/></svg></button></div>
+<div data-component="menu button"><button id="trigger" aria-haspopup="menu" aria-expanded="false">Actions</button>
+  <div role="menu" id="menu" hidden><div role="menuitem" tabindex="-1">Rename</div><div role="menuitem" tabindex="-1">Delete</div></div></div>
+<div data-component="range"><input id="range" type="range" aria-label="Amount" min="-100" max="100" value="0"></div>
+<div data-component="custom slider"><div id="slider" role="slider" tabindex="0" aria-label="Condition" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.5" aria-valuetext="0.5"></div></div>
+<div data-component="label box"><div class="box" id="box">A label that is far too long for its box</div></div>
+<div data-component="trap" id="trap"><input aria-label="Email"> <button>Sign up</button></div>
+<div data-component="last link"><a href="#end" id="end">The end</a></div>
+<script>
+  const fixed = location.search.includes('fixed');
+  if (!fixed) document.getElementById('plain').classList.add('bare');
+  if (fixed) document.getElementById('icon').setAttribute('aria-label', 'Close');
+  if (!fixed) document.getElementById('box').classList.add('nowrap');
+  // the range: 0.01 of 200 (broken) or 2 (1 %); Page Up is the larger step either way
+  document.getElementById('range').step = fixed ? '2' : '0.01';
+  // a custom slider: arrows 0.01 shown to one place (broken), or 0.05 shown to two; Shift ten times
+  const s = document.getElementById('slider');
+  s.addEventListener('keydown', (e) => {
+    const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const step = (fixed ? 0.05 : 0.01) * (e.shiftKey ? 10 : 1);
+    const v = Math.max(0, Math.min(1, Number(s.getAttribute('aria-valuenow')) + d * step));
+    s.setAttribute('aria-valuenow', String(v));
+    s.setAttribute('aria-valuetext', v.toFixed(fixed ? 2 : 1));
+  });
+  // the menu: broken, Tab stays inside and Escape leaves focus in the page; fixed, both let go
+  const t = document.getElementById('trigger'), m = document.getElementById('menu');
+  const close = (back) => { m.hidden = true; t.setAttribute('aria-expanded', 'false'); if (back) t.focus(); };
+  t.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== 'ArrowDown') return;
+    e.preventDefault(); m.hidden = false; t.setAttribute('aria-expanded', 'true'); m.querySelector('[role=menuitem]').focus();
+  });
+  m.addEventListener('keydown', (e) => {
+    const items = [...m.querySelectorAll('[role=menuitem]')], i = items.indexOf(document.activeElement);
+    if (e.key === 'Tab') { if (fixed) close(false); else { e.preventDefault(); items[(i + 1) % items.length].focus(); } }
+    if (e.key === 'Escape') { e.preventDefault(); close(fixed); if (!fixed) document.activeElement.blur(); }
+  });
+  // the trap: Tab only goes round the sign-up box
+  const trap = document.getElementById('trap');
+  trap.addEventListener('keydown', (e) => {
+    if (fixed || e.key !== 'Tab') return;
+    const c = [...trap.querySelectorAll('input, button')], i = c.indexOf(document.activeElement);
+    e.preventDefault(); c[(i + (e.shiftKey ? c.length - 1 : 1)) % c.length].focus();
+  });
+</script>
+</body>
+</html>

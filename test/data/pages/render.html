@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Render – Test</title>
+<style>
+  body { font: 16px/1.5 Arial, sans-serif; margin: 24px; color: #222; }
+  .spinner { width: 24px; height: 24px; border: 3px solid #ccc; border-top-color: #333; border-radius: 50%; display: inline-block; }
+  button { font: inherit; padding: 8px 16px; }
+</style></head>
+<body>
+<main>
+  <h1>Film look</h1>
+  <p id="image">Original photo</p>
+  <button id="apply" type="button">Apply Portra look</button>
+  <div id="busy"></div>
+  <p id="status" role="status">Rendered 0.1 s</p>
+</main>
+<script>
+  // ?feedback=none|spinner|progress&ms=total&preview=ms: a quick preview, then the final render.
+  const q = new URLSearchParams(location.search);
+  const feedback = q.get('feedback') ?? 'spinner', total = Number(q.get('ms') ?? 14000), preview = Number(q.get('preview') ?? 800);
+  document.getElementById('apply').onclick = () => {
+    const busy = document.getElementById('busy'), image = document.getElementById('image'), status = document.getElementById('status'), t0 = Date.now();
+    // A status line: "Rendered …" when idle is no sign of work; "Rendering" is.
+    status.textContent = 'Rendering';
+    if (feedback === 'spinner') busy.innerHTML = '<span class="spinner" aria-hidden="true"></span>';
+    if (feedback === 'progress') busy.innerHTML = '<progress max="100" value="0" aria-label="Rendering"></progress>';
+    if (feedback !== 'none') setTimeout(() => { image.textContent = 'Quick preview (low quality)'; }, preview);
+    const tick = setInterval(() => {
+      const done = Math.min(1, (Date.now() - t0) / total);
+      const bar = busy.querySelector('progress'); if (bar) bar.value = Math.round(done * 100);
+      if (done >= 1) { clearInterval(tick); busy.innerHTML = ''; image.textContent = 'Final render: Portra look'; status.textContent = `Rendered ${((Date.now() - t0) / 1000).toFixed(1)} s`; }
+    }, 250);
+  };
+</script>
+</body>
+</html>

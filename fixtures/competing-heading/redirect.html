@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send an order somewhere else – Larkspur</title>
+<link rel="stylesheet" href="../shared/app.css">
+<script src="../shared/larkspur.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../shared/home.html">Larkspur</a>
+  <nav aria-label="Main">
+    <a href="../shared/home.html">Home</a>
+    <a class="nav-albums" href="../comprehension/fixed.html">Albums</a>
+    <a href="../shared/shop.html">Shop prints</a>
+    <a href="../shared/help.html">Help</a>
+  </nav>
+  <div class="account">
+    <button class="avatar" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account menu">ML</button>
+    <div class="account-menu card" hidden>
+      <a class="nav-account" href="../perception/fixed.html">Your account</a>
+      <a class="nav-plan" href="../position/fixed.html">Your plan</a>
+    </div>
+  </div>
+</header>
+<main>
+  <h1>Change where an order is sent</h1>
+  <form class="card" action="redirected.html" method="get">
+    <p>We can send an order to a different address until it is posted.</p>
+    <p><label for="order">Which order?</label><br>
+    <select id="order" name="order" required>
+      <option value="">Choose an order</option>
+      <option value="1047">Order 1047, 6 classic prints, gloss (placed yesterday)</option>
+      <option value="1042">Order 1042, large matte print of the garden (posted)</option>
+    </select></p>
+    <fieldset><legend>Send it to</legend>
+      <p><label class="check"><input type="radio" name="to" value="mill" checked> 4 Mill Lane, Hollins</label></p>
+      <p><label class="check"><input type="radio" name="to" value="elm"> 12 Elm Road, Hollins</label></p>
+    </fieldset>
+    <p><button class="button" type="submit">Send it there</button></p>
+  </form>
+</main>
+<footer>
+  <nav aria-label="Footer">
+    <a href="../shared/about.html">About</a>
+    <a href="../shared/legal.html">Privacy</a>
+    <a href="../shared/legal.html">Terms</a>
+    <a href="../shared/legal.html">Accessibility</a>
+    <a href="../shared/contact.html">Contact</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+id: type-scale
+dimension: typography
+summary: >
+  Each text role takes its size from a scale set on <html>: eleven distinct sizes in the broken twin, four in the
+  fixed one. Content and layout are otherwise the same.
+lint: font-sizes
+# Matched case-insensitively against accepted review notes.
+mentions: 'font sizes|type scale|too many (font |text )?sizes|eleven|\b11 (distinct )?(font |text )?sizes'

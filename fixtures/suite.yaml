@@ -1,0 +1,8 @@
+# The fixtures suite. `homunculus fixtures` runs every ability profile, and the baseline, against both twins of every
+# goal the archetype lists.
+baseUrl: http://localhost:4173
+jargon: [Orbit]
+archetypes: [returning-customer]
+abilities: [marguerite]
+models: []          # exact model IDs, when chosen
+seeds: 3

@@ -1,0 +1,29 @@
+id: position
+problem: position
+summary: >
+  The Cancel subscription link sits in the plan card, inside the first viewport, in the fixed twin. In the broken
+  twin it is the last link in the footer, below the fold. Its size, colour and words are the same in both.
+expectedTag: 'Perception: never fixated'
+planted:
+  broken: { landmark: footer, belowFold: true }
+  fixed: { landmark: main, belowFold: false }
+  same: [label, fontSizePx, color, contrast]
+task:
+  id: fixture-position
+  prompt: >
+    You no longer use this service much. You don't want to be charged again next month, so make sure that
+    stops.
+  scentGoal: >
+    I pay this photo printing site every month for a set number of prints, but I have not used them for a while
+    and I do not want to keep paying. I want to stop the monthly payment before the next one comes out of my
+    account. I expect to find this where the site shows what I am paying for, the plan or membership I signed
+    up to, with some way to end it or turn off the renewal. The site may ask me to confirm that I really want to
+    stop, and I am happy to say yes. I do not want to upgrade, change my card details or delete my photos. I
+    would like to see a message at the end saying that I will not be charged again.
+  success: { kind: url, matches: '/fixtures/position/cancelled\.html$' }
+  keyElements: ['#cancel-subscription']
+  necessity: must
+  maxActions: 25
+solution:
+  - { click: '#cancel-subscription' }
+  - { click: 'button[type=submit]' }

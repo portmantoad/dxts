@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Trap – Test</title><link rel="stylesheet" href="/fixtures/shared/app.css"></head>
+<body>
+<main>
+  <h1>Your account</h1>
+  <section aria-label="Newsletter" id="news" class="card">
+    <h2>Newsletter</h2>
+    <input id="email" aria-label="Email address" type="email">
+    <button class="button" type="button">Sign up</button>
+  </section>
+  <p><a href="/fixtures/shared/orders.html" id="orders">Orders</a></p>
+</main>
+<script>
+  // A broken focus trap: Tab only goes round the newsletter box's two controls.
+  const box = document.getElementById('news');
+  box.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const c = [...box.querySelectorAll('input, button')];
+    const i = c.indexOf(document.activeElement);
+    e.preventDefault();
+    c[(i + (e.shiftKey ? c.length - 1 : 1)) % c.length].focus();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+id: typical-phone
+report:
+  name: Typical vision, phone
+  bio: Typical eyesight and a phone in the hand, one finger or thumb, normal reading.
+  basis: >
+    A 390 × 844 CSS px screen at 3 device pixels each (the iPhone 14 and 15 class); a CSS px is 0.166 mm (1170 device
+    px across 64.6 mm of screen), against a desktop's 0.265. Held at 32 cm, the mean distance for reading a web page on
+    a phone (Bababekova et al., Optom Vis Sci 2011: 32.2 cm, range 19 to 60), so a CSS px subtends about the same angle
+    as on a laptop at 50 cm. Typing at 36.2 wpm (Palin et al., MobileHCI 2019, 37,370 volunteers). The rest as the
+    typical profile's. Pointing by finger is the clock's touch line, which is unchecked.
+voice: Reads at a normal pace and scans a page before acting.
+stats: { perception: 0, patience: 12, techFluency: 0 }
+readingMode: normal
+attention: { fixationsPerGlance: 5, secondsPerPatience: 15 }
+senses:
+  vision: typical
+  acuity: 1
+  viewingDistanceCm: 32
+  zoom: 1
+  viewport: { width: 390, height: 844, touch: true }
+  device: { kind: phone, scale: 3, cssPxMm: 0.166 }
+  input: touch
+temperament: { errorMultiplier: 1, waitMultiplier: 1 }

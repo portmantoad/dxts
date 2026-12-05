@@ -1,0 +1,24 @@
+id: tab-order
+problem: tab-order
+summary: >
+  The control that orders the same prints again is a span styled as a button in the broken twin: it has the button
+  role but no tabindex, so the keyboard never reaches it. The fixed twin uses a button element. They look the same.
+expectedTag: Interaction
+planted:
+  broken: { inTabOrder: false }
+  fixed: { inTabOrder: true }
+  same: [label, fontSizePx, color, contrast, landmark, belowFold]
+task:
+  id: fixture-tab-order
+  prompt: >
+    The prints you got last time came out well. You'd like the very same ones again.
+  scentGoal: >
+    I ordered four prints recently and they came out nicely, so I want another set exactly the same, to give away.
+    I expect the page about that order to let me get the same thing again without choosing everything from scratch.
+    At the end I want to see that the new order went through. I do not want to change the prints or the paper.
+  success: { kind: url, matches: '/fixtures/tab-order/reordered\.html$' }
+  keyElements: ['#reorder']
+  necessity: want
+  maxActions: 25
+solution:
+  - { click: '#reorder' }

@@ -1,0 +1,25 @@
+id: focus-style
+problem: focus-style
+summary: >
+  The broken twin removes the focus outline from links and buttons, so a sighted keyboard user can't see where focus
+  is. The fixed twin keeps the browser's outline. Unfocused, they look the same. A screen-reader persona can't tell
+  the difference; this pair needs a sighted keyboard persona, which isn't built yet.
+expectedTag: Interaction
+planted:
+  broken: { focusVisible: false }
+  fixed: { focusVisible: true }
+  same: [label, fontSizePx, color, contrast, landmark, belowFold]
+task:
+  id: fixture-focus-style
+  prompt: >
+    You've moved, and parcels from this shop should come to the new place from now on.
+  scentGoal: >
+    I have moved house and the shop still has my old address for parcels. I want to tell it where to send things
+    now. I expect to find the places it delivers to in my personal details and to add or change one there. I do not
+    want to change my email or my plan.
+  success: { kind: url, matches: '/fixtures/focus-style/addresses\.html$' }
+  keyElements: ['#addresses']
+  necessity: want
+  maxActions: 25
+solution:
+  - { click: '#addresses' }

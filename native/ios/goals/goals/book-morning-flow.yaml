@@ -1,0 +1,8 @@
+# Planted: (A) Reserve at 11 pt light grey under a long policy; (B) the form clears every field when the mobile number
+# has spaces, as its placeholder shows.
+id: book-morning-flow
+prompt: Book yourself onto Tuesday morning's flow class.
+startUrl: ios-app://dev.homunculus.pilot
+success: { kind: screen, id: booked }
+keyElements: ['#reserve']
+maxActions: 12

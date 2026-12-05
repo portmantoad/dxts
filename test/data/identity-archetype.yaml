@@ -1,0 +1,9 @@
+# Deliberately bad: its context names an age, so the identity lint must refuse it.
+id: bad-archetype
+report: { name: Bad, bio: For the identity lint test., basis: test }
+context: A 71-year-old who orders prints a few times a year.
+domainKnowledge: 0
+knowledge: { familiar: [], unfamiliar: [], habits: [] }
+timePressure: 1
+goals: []
+source: manual

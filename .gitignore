@@ -1,0 +1,19 @@
+node_modules/
+runs/
+.DS_Store
+test-results/
+fixtures/loop-demo/
+calibration/ueyes
+calibration/vsgui10k
+
+# a key and caps for the API runner (src/runners/choose.ts); never commit
+.env.local
+.env
+
+# packed build artifacts
+packages/*/dist/
+packages/cardshark/abilities/
+packages/peeper/abilities/
+packages/homunculus/abilities/
+packages/*/LICENSE
+packages/*/NOTICE

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Motion – Test</title>
+<style>body{margin:0;font:16px system-ui;background:#fff;color:#111} main{padding:24px}
+.spinner{position:fixed;right:40px;bottom:40px;width:24px;height:24px;border:3px solid #888;border-top-color:#111;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d00;margin-left:6px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.5)}}
+#ticker{position:absolute;top:120px;left:0;width:60px;height:20px;background:#ccc}
+.still{width:200px;height:80px;background:#eee}</style></head>
+<body><main><h1>Moving things</h1><button>Inbox<span class="badge"></span></button><button>Save</button><div class="still"></div></main>
+<div id="ticker"></div><div class="spinner" role="img" aria-label="Loading"></div>
+<script>let x = 0; setInterval(() => { x = (x + 4) % 600; document.getElementById('ticker').style.left = x + 'px'; }, 30);</script></body></html>

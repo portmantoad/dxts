@@ -1,0 +1,42 @@
+id: competing-heading
+problem: competing-heading
+summary: >
+  On the help centre, the first group's heading scores high against the goal but the group doesn't hold the way to
+  it: "Delivery and addresses", in the broken twin, over postage, delivery abroad, the address book and packaging. The
+  fixed twin's heading over the same links reads "Questions people ask". The key link, "Change where an order is sent",
+  is the same in both, under "Changes and refunds", lower on the page. The address book is the trap: an address saved
+  there is offered for new orders, and doesn't move one already placed. CWW's competing heading (Blackmon et al., CHI
+  2002). The links under the competing heading all score below Jordan's satisficeAt, so only the heading can draw.
+  The twins' top bar has no account menu: Jordan's first tap went to it in both twins.
+expectedTag: 'Navigation: competing heading'
+# A heading in the goal's words draws the skimmer's eye and first click into its group.
+profiles: [jordan]
+competitor: '#competitor'
+planted:
+  broken: { competitor: Delivery and addresses, competitorScentAtLeast: 0.45 }
+  fixed: { competitor: Questions people ask, competitorScentBelow: 0.3 }
+  same: [label, fontSizePx, color, contrast, landmark, belowFold, scent]
+task:
+  id: fixture-competing-heading
+  prompt: >
+    The prints you bought last night are going to your old flat. Get them delivered to 12 Elm Road instead.
+  scentGoal: >
+    Last night I ordered a set of prints from this photo printing site, and only this morning I noticed they are going
+    to my old flat. I moved out last month and the new people won't pass them on. The order hasn't been posted yet, so
+    there should still be time. I want the prints delivered to my new home at 12 Elm Road instead of the old one. I
+    expect the site to let me pick the order I placed last night and choose a different place for it to go before it
+    is posted. I would like to see a message saying the order will now be posted to 12 Elm Road.
+  # Asking support to send it to the new address does what the goal asks.
+  success:
+    kind: any
+    checks:
+      - { kind: url, matches: '/fixtures/competing-heading/redirected\.html\?order=1047&to=elm$' }
+      - { kind: url, matches: '/fixtures/shared/contact-sent\.html\?message=.*([Ee]lm|[Aa]ddress|[Ff]lat|[Mm]oved)' }
+  keyElements: ['#redirect']
+  necessity: want
+  maxActions: 25
+solution:
+  - { click: '#redirect' }
+  - { select: '#order', value: '1047' }
+  - { click: 'input[value=elm]' }
+  - { click: 'button[type=submit]' }

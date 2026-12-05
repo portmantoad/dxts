@@ -1,0 +1,30 @@
+id: comprehension
+problem: comprehension
+summary: >
+  The sharing page is reached from a side-menu item labelled with the product's own coined term, Orbit, in the
+  broken twin, and labelled Invite people in the fixed twin. Position, size and colour are the same.
+expectedTag: Comprehension
+# Marguerite can't read the side menu's 15 px labels in full, so she isn't counted here.
+profiles: [typical]
+planted:
+  broken: { label: Orbit, suiteJargon: true }
+  fixed: { label: Invite people, suiteJargon: false }
+  same: [fontSizePx, color, contrast, landmark, belowFold]
+task:
+  id: fixture-comprehension
+  prompt: >
+    Your sister wants to see the photos you've put on here. Set it up so she can look at them.
+  scentGoal: >
+    I keep my family photos on this printing site, sorted into a few albums from the summer, my mother's
+    birthday and the garden. My sister keeps asking to see them and I want her to be able to look at them
+    herself, from her own computer, without me printing everything. I expect the site to have a way to let
+    another person see my albums, maybe by sending her an invitation or a link she can open. I do not want her
+    to be able to delete or change anything, and I do not want to make my photos public to everyone. I would
+    like to end up with something I can send to her, such as a link, and a message saying it is ready.
+  success: { kind: url, matches: '/fixtures/comprehension/invited\.html$' }
+  keyElements: ['#invite']
+  necessity: want
+  maxActions: 25
+solution:
+  - { click: '#invite' }
+  - { click: 'button[type=submit]' }

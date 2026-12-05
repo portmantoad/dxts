@@ -1,0 +1,32 @@
+id: weak-scent
+problem: weak-scent
+summary: >
+  On the account page, the side-menu item that leads to the email choices reads "Communication" in the broken twin, a
+  plain word that scores 0.06 against the goal, and "Marketing emails" in the fixed twin, 0.50. ("Settings" would
+  have been the classic, but the fixtures archetype expects settings under the account, which gives it away.) Position, size and colour
+  are the same. CWW's weak scent (Blackmon et al., CHI 2002): the right link is read and doesn't seem to lead there.
+expectedTag: 'Navigation: weak scent'
+profiles: [jordan]
+planted:
+  broken: { label: Communication, scentBelow: 0.3 }
+  fixed: { label: Marketing emails, scentAtLeast: 0.45 }
+  same: [fontSizePx, color, contrast, landmark, belowFold]
+task:
+  id: fixture-weak-scent
+  prompt: >
+    The shop keeps filling your inbox with sales and discounts. Make that stop, but keep hearing when an order is posted.
+  scentGoal: >
+    Ever since I first ordered prints from this site, it has been sending me emails about sales, discounts and new
+    photo books, sometimes three or four a week. I still want to use the site and I still want the emails that tell me
+    my order has been posted, but I do not want any more of the advertising. I expect there to be a page in my account
+    where I can choose which emails I get, with a box I can untick for offers and news, and a button to save the
+    change. I would like to see a message saying the change is saved and that I will only get emails about my orders
+    from now on.
+  success: { kind: url, matches: '/fixtures/weak-scent/emails-saved\.html\?orders=on$' }
+  keyElements: ['#emails']
+  necessity: want
+  maxActions: 25
+solution:
+  - { click: '#emails' }
+  - { click: '#offers' }
+  - { click: 'button[type=submit]' }

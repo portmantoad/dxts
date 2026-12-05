@@ -1,0 +1,20 @@
+id: class-booker
+report:
+  name: Someone booking a yoga class on the studio's app
+  bio: Goes to classes at a small studio now and then and books on its Android app.
+  basis: written by hand for the native pilot
+context: Has the studio's app on their phone and books a class a week or so. Wants it done in a minute, standing in
+  a queue.
+domainKnowledge: 0
+knowledge:
+  familiar: [yoga, class, booking, cancellation]
+  unfamiliar: []
+  habits:
+    - text: looks for a big button at the bottom of a form to finish
+      lookFirst: bottom
+profile:
+  name: Sam Okafor
+  email: sam.okafor@example.test
+  mobile: 07700 900123
+goals:
+  - book-morning-flow

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Flash – Test</title><link rel="stylesheet" href="/fixtures/shared/app.css"><style>body { font-size: 18px; margin: 24px }</style></head>
+<body>
+<h1>Last sit</h1><p>What came up near the end.</p>
+<button type="button" class="copy" onclick="const b = this; fetch('/test/data/pages/flash-label.html?slow').then(() => {}); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy text'), 200)">Copy text</button>
+</body>
+</html>

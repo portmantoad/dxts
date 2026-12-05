@@ -1,0 +1,15 @@
+# Neither prompt shares a content word with its key label.
+tasks:
+  - id: paper-position
+    set: plan
+    prompt: You no longer use this service much. You don't want to be charged again next month, so make sure that stops.
+    cards:
+      - cancel
+    necessity: must
+    maxActions: 25
+  - id: paper-grouping
+    set: settings
+    prompt: You've switched to a new inbox and want the site's messages to go there from now on.
+    cards:
+      - email
+    maxActions: 10

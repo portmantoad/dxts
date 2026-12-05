@@ -1,0 +1,28 @@
+id: marguerite-phone
+report:
+  name: Marguerite, 71, on her phone with the largest text
+  bio: >
+    Low vision from macular degeneration; her phone's text size is turned all the way up. Careful, reads everything,
+    distrusts anything that looks like an ad. Calls her daughter when stuck.
+  basis: >
+    Marguerite's eyes, reading speed and Patience (abilities/marguerite.yaml) on the typical-phone screen (390 × 844,
+    0.166 mm a CSS px). Text size 200 %, Android's largest font scale and WCAG's resize benchmark, so the page has
+    195 × 422 CSS px. Held at 21 cm: the typical phone distance of 32 cm brought closer by the same ratio as her
+    desktop distance (32 of 50 cm, from Granquist, Legge et al. 2018); an extrapolation, with no phone data for low
+    vision yet. Typing at the phone rate.
+voice: Careful and thorough. Distrusts anything that looks like an ad and looks for help before guessing.
+stats: { perception: -2, patience: 12, techFluency: -2 }
+readingMode: thorough
+readingWpm: 80
+attention: { fixationsPerGlance: 8, secondsPerPatience: 32 }
+senses:
+  vision: blurredVision
+  acuity: 0.3
+  viewingDistanceCm: 21
+  zoom: 2
+  viewport: { width: 390, height: 844, touch: true }
+  device: { kind: phone, scale: 3, cssPxMm: 0.166 }
+  input: touch
+habits:
+  - { text: looks for a Help link first }
+temperament: { errorMultiplier: 1, waitMultiplier: 1 }

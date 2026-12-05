@@ -1,0 +1,8 @@
+dxts (cardshark, peeper, homunculus)
+Copyright 2026 Andrew Schorno
+
+This product includes software developed by Andrew Schorno under the Apache License, Version 2.0.
+
+Calibration and Model Basis Attributions:
+- Attention scanpath parameters in @dxts/perceive were fitted against eye-tracking logs from the UEyes dataset (Yue Jiang, Luis A. Leiva, Hamed R. Tavakoli, Paul R. B. Houssel, Julia Kylmälä, and Antti Oulasvirta, "UEyes: Understanding Visual Saliency across User Interface Types", ACM CHI 2023), licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). No UEyes dataset images are distributed with this software.
+- Information scent embeddings fetch pinned model weights on first run from sentence-transformers/all-MiniLM-L6-v2 (Apache-2.0) or BAAI/bge-small-en-v1.5 (MIT).

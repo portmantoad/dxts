@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order 1042 – Larkspur</title>
+<link rel="stylesheet" href="../shared/app.css">
+<script src="../shared/larkspur.js"></script>
+<script>document.addEventListener('click', (e) => { if (e.target.closest('#reorder')) location.href = 'reordered.html'; });</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../shared/home.html">Larkspur</a>
+  <nav aria-label="Main">
+    <a href="../shared/home.html">Home</a>
+    <a class="nav-albums" href="../comprehension/fixed.html">Albums</a>
+    <a href="../shared/shop.html">Shop prints</a>
+    <a href="../shared/orders.html">Orders</a>
+    <a href="../shared/help.html">Help</a>
+  </nav>
+  <div class="account">
+    <button class="avatar" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account menu">ML</button>
+    <div class="account-menu card" hidden>
+      <a class="nav-account" href="../perception/fixed.html">Your account</a>
+      <a class="nav-plan" href="../position/fixed.html">Your plan</a>
+    </div>
+  </div>
+</header>
+<main>
+  <h1>Order 1042</h1>
+  <section class="card" aria-labelledby="items">
+    <h2 id="items">4 classic prints, matte</h2>
+    <p>The garden, Summer 2026 and two from Grandma’s 80th. Delivered on 6 October.</p>
+    <p><span id="reorder" class="button" role="button">Reorder</span></p>
+  </section>
+  <section class="card" aria-labelledby="help">
+    <h2 id="help">Something wrong?</h2>
+    <p class="muted">Write to us within 30 days and we will reprint or refund.</p>
+  </section>
+</main>
+<footer>
+  <nav aria-label="Footer">
+    <a href="../shared/about.html">About</a>
+    <a href="../shared/legal.html">Privacy</a>
+    <a href="../shared/legal.html">Terms</a>
+    <a href="../shared/legal.html">Accessibility</a>
+    <a href="../shared/contact.html">Contact</a>
+  </nav>
+</footer>
+</body>
+</html>

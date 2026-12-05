@@ -1,0 +1,8 @@
+id: flat-hierarchy
+dimension: hierarchy
+summary: >
+  The page title and the three card headings share one size (19 px) in the broken twin, so nothing reads first. The
+  fixed twin's title is 30 px.
+lint: single-entry-point          # the rule that must flag the broken twin
+# Matched case-insensitively against accepted review notes.
+mentions: 'same size|single entry point|nothing (clearly )?(leads|reads first|stands out)|no clear (starting point|entry point|hierarchy)'

@@ -1,0 +1,20 @@
+# Sees focus only where the page draws a focus style.
+id: teo
+report:
+  name: Teo, keyboard only
+  bio: Typical eyesight; a wrist injury rules out the mouse, so everything is done by Tab and Enter.
+  basis: assumption, Oct 2026
+voice: Steady and practical. Tabs through a page watching the outline move, and expects to see where it is.
+stats: { perception: 0, patience: 12, techFluency: 1 }
+readingMode: normal
+attention: { fixationsPerGlance: 5, secondsPerPatience: 15 }
+senses:
+  vision: typical
+  acuity: 1
+  viewingDistanceCm: 50
+  zoom: 1
+  viewport: { width: 1280, height: 800, touch: false }
+  input: keyboard
+habits:
+  - { text: tabs through a page from the top }
+temperament: { errorMultiplier: 1, waitMultiplier: 1 }

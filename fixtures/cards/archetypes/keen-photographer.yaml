@@ -1,0 +1,14 @@
+id: keen-photographer
+report:
+  name: Keen photographer
+  bio: Prints most weekends and has opinions about paper.
+  basis: written by hand for the card sort's check, Oct 2026
+context: Prints most weekends, has set up defaults for paper and size, and checks every order's invoice.
+domainKnowledge: 2
+knowledge:
+  familiar: [email, password, account, prints, paper, border, colour, invoice, order, delivery]
+  unfamiliar: []
+  habits: []
+timePressure: 1
+goals: []
+source: manual

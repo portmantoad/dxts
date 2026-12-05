@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Export – Test</title>
+<style>body{margin:0;font:16px system-ui;background:#fff;color:#111} main{padding:24px} .notice{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:8px 16px;background:#222;color:#fff}</style></head>
+<body><main><h1>A clip</h1><button id="go">Export the clip</button><p id="s"></p></main>
+<script>
+// A client-side job: a progress bar for 3 s, then a notice that goes after 2 s.
+document.getElementById('go').onclick = () => {
+  const p = document.createElement('progress'); p.max = 100; p.value = 0; document.getElementById('s').append(p);
+  const t0 = Date.now(); const iv = setInterval(() => { p.value = Math.min(100, (Date.now() - t0) / 30); if (Date.now() - t0 >= 3000) { clearInterval(iv); p.remove();
+    const n = document.createElement('div'); n.className = 'notice'; n.setAttribute('role', 'status'); n.textContent = 'Exported clip.mp4 to Movies.'; document.body.append(n); setTimeout(() => n.remove(), 2000); } }, 100);
+};
+</script></body></html>

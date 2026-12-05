@@ -1,0 +1,46 @@
+{
+  "name": "@dxts/cli",
+  "version": "0.1.0",
+  "description": "dxts (Drew's eXperience Testing Suite): cardshark, peeper, and homunculus with one setup command",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.mjs"
+    }
+  },
+  "type": "module",
+  "bin": {
+    "dxts": "bin/dxts.mjs"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*"
+  },
+  "files": [
+    "bin/",
+    "dist/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test 'test/**/*.test.ts'",
+    "prepack": "node ../../scripts/bundle-pkg.mjs .",
+    "postpack": "node -e \"const fs=require('fs');for(const p of ['dist','abilities','LICENSE','NOTICE'])fs.rmSync(p,{recursive:true,force:true});\""
+  },
+  "dependencies": {
+    "@dxts/cardshark": "workspace:^",
+    "@dxts/homunc": "workspace:^",
+    "@dxts/peeper": "workspace:^",
+    "playwright": "^1.64.0"
+  },
+  "devDependencies": {
+    "@dxts/core": "workspace:*"
+  }
+}

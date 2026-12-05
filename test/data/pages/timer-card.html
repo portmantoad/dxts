@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Timer card – Test</title><link rel="stylesheet" href="/fixtures/shared/app.css">
+<style>body { font-size: 20px; margin: 24px } .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4) }
+  .card { position: fixed; left: 400px; top: 200px; padding: 20px; background: #fff }</style></head>
+<body>
+<button id="under" type="button">Under the card</button>
+<script>
+  setTimeout(() => {
+    document.body.insertAdjacentHTML('beforeend', '<div class="overlay"></div><div class="card"><button type="button" id="close">Explore on my own</button></div>');
+  }, 400);
+</script>
+</body>
+</html>

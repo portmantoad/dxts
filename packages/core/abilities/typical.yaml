@@ -1,0 +1,17 @@
+id: typical
+report:
+  name: Typical vision, laptop
+  bio: Typical eyesight and a laptop at arm's length, mouse, normal reading.
+  basis: assumption, Oct 2026
+voice: Reads at a normal pace and scans a page before acting.
+stats: { perception: 0, patience: 12, techFluency: 0 }
+readingMode: normal
+attention: { fixationsPerGlance: 5, secondsPerPatience: 15 }
+senses:
+  vision: typical
+  acuity: 1
+  viewingDistanceCm: 50
+  zoom: 1
+  viewport: { width: 1280, height: 800, touch: false }
+  input: mouse
+temperament: { errorMultiplier: 1, waitMultiplier: 1 }

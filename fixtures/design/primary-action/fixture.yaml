@@ -1,0 +1,8 @@
+id: primary-action
+dimension: affordance
+summary: >
+  The form's primary action, Create invite link, is styled exactly like the secondary Cancel in the broken twin. The
+  fixed twin fills it.
+lint: primary-action
+# Matched case-insensitively against accepted review notes.
+mentions: 'primary|look(s)? (exactly )?the same|same (visual )?(style|weight|treatment)|styled (the same|like|identically)|indistinguishable|equal (visual )?weight'

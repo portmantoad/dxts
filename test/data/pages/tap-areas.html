@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tap areas – Test</title>
+<link rel="stylesheet" href="/fixtures/shared/app.css">
+<style>body { font-size: 18px; margin: 16px } h1 { min-height: 48px; margin: 0 } label.card { display: block; padding: 14px; border: 1px solid #ccc; margin: 8px 0 }
+  .ring { position: relative; width: 20px; height: 20px; font-size: 12px; padding: 0 } .ring::after { content: ''; position: absolute; inset: -14px }
+  .bare { width: 20px; height: 20px; font-size: 12px; padding: 0 }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.3) } .card2 { position: fixed; left: 20px; right: 20px; top: 300px; background: #fff; padding: 16px }</style></head>
+<body>
+<h1>Your sit</h1>
+<!-- The ring is measured inside the border, so 14 px out makes 44. -->
+<label class="card"><input type="checkbox" id="spacious"> Spacious</label>
+<p>Help <button type="button" class="ring" id="ring" aria-label="About tone">?</button></p>
+<p>More <button type="button" class="bare" id="bare" aria-label="About length">?</button></p>
+<!-- The link takes the tap, so its size counts, not the word's. -->
+<p><a href="#" id="navset" style="display:inline-flex;flex-direction:column;align-items:center;padding:6px 18px;min-height:44px;min-width:64px"><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor"/></svg><span id="lab" style="font-size:11px">Settings</span></a></p>
+<button type="button" id="under">Begin</button>
+<div class="overlay" id="ov" onclick="this.remove(); document.getElementById('c2').remove()"></div>
+<div class="card2" id="c2"><p>Welcome</p></div>
+</body>
+</html>

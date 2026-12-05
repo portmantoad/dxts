@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fade in – Test</title><link rel="stylesheet" href="/fixtures/shared/app.css">
+<style>body { font-size: 20px; margin: 24px } @keyframes in { from { opacity: 0 } to { opacity: 1 } }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); animation: in 0.8s ease-out both }
+  .card { position: fixed; left: 400px; top: 200px; padding: 20px; background: #fff; animation: in 0.8s ease-out both }
+  label { display: block; margin: 12px 0 }</style></head>
+<body>
+<button id="under" type="button">Under the overlay</button>
+<label><input type="checkbox" id="calm"> Calm</label>
+<div class="overlay"></div>
+<div class="card"><button id="close" type="button" onclick="document.querySelector('.overlay').remove(); this.parentElement.remove()">Explore on my own</button></div>
+</body>
+</html>

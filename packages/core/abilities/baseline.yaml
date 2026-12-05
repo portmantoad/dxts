@@ -1,0 +1,19 @@
+# A failure here is a bug, a broken task or an over-strict check, not a UX finding.
+# Perception +10 is deliberately off the -3..3 scale.
+id: baseline
+report:
+  name: Baseline
+  bio: Every stat maxed, no filters, no fovea, no time drain.
+  basis: harness control
+voice: Attentive and patient. Reads the whole page before acting.
+stats: { perception: 10, patience: 99, techFluency: 3 }
+readingMode: thorough
+attention: { fixationsPerGlance: 0, secondsPerPatience: 0, fovea: false }
+senses:
+  vision: typical
+  acuity: 1
+  viewingDistanceCm: 50
+  zoom: 1
+  viewport: { width: 1280, height: 800, touch: false }
+  input: mouse
+temperament: { errorMultiplier: 1, waitMultiplier: 1 }

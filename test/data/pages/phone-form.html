@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phone form – Test</title>
+<link rel="stylesheet" href="/fixtures/shared/app.css">
+<style>body { font-size: 18px; margin: 16px; padding-bottom: 80px } label { display: block; margin-top: 40vh }
+  input { font-size: 18px; width: 90% } .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px; background: #fff; border-top: 1px solid #ccc }
+  .bar button { font-size: 18px; width: 100%; padding: 12px } .tip { font-size: 14px }</style></head>
+<body>
+<h1>Your profile</h1>
+<p class="tip" title="Shown to other members">Who sees this?</p>
+<label for="name">Display name</label><input id="name" type="text">
+<!-- A Save bar fixed to the bottom: under the keyboard while someone types. -->
+<div class="bar"><button type="button" id="save" onclick="if (document.getElementById('name').value) document.body.dataset.saved = '1'">Save</button></div>
+</body>
+</html>

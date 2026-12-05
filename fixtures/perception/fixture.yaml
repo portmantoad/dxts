@@ -1,0 +1,33 @@
+id: perception
+problem: perception
+summary: >
+  The Change email link is 11 px grey text at 2.5:1 on white in the broken twin, and 16 px blue at 6.3:1 in the
+  fixed twin. It sits in the same place in both, inside the first viewport.
+expectedTag: 'Perception: missed'
+# What the fixtures test measures in Chromium. `same` lists properties that must not differ between the twins.
+planted:
+  broken: { fontSizePx: 11, contrast: 2.5, landmark: main, belowFold: false }
+  fixed: { fontSizePx: 16, contrastAtLeast: 4.5, landmark: main, belowFold: false }
+  same: [label, landmark, belowFold]
+task:
+  id: fixture-perception
+  prompt: >
+    Notices from this shop still go to an old address you stopped checking. You want them sent to your new
+    address, marguerite.new@example.test, from now on.
+  scentGoal: >
+    I signed up for this photo printing site years ago with an old address that I hardly ever open now. Order
+    updates, receipts and delivery notices all still go there, so I miss them. I want to tell the site my new
+    address so that everything it sends reaches me. I expect this to be part of my personal details or my
+    profile, somewhere I can see the contact address the site has for me and replace it with the new one. I will
+    probably need to type the new address in and save it, and I would like to see a message telling me it has
+    been updated. I do not want to change my plan, my orders or my password; only the address the site writes
+    to.
+  success: { kind: url, matches: '/fixtures/perception/email-saved\.html\?email=marguerite\.new%40example\.test$' }
+  keyElements: ['#change-email']
+  necessity: must
+  maxActions: 25
+# A known-good path, run by the fixtures test to prove the success check can be reached in both twins.
+solution:
+  - { click: '#change-email' }
+  - { fill: '#email', value: marguerite.new@example.test }
+  - { click: 'button[type=submit]' }

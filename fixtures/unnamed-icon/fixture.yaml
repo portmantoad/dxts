@@ -1,0 +1,25 @@
+id: unnamed-icon
+problem: accessible-name
+summary: >
+  The receipt download for the last order is an icon-only link. In the broken twin it has no accessible name, so a
+  screen reader announces "link" and nothing more; in the fixed twin it is named "Download receipt". The two look
+  the same.
+expectedTag: Comprehension
+planted:
+  broken: { accessibleName: '' }
+  fixed: { accessibleName: Download receipt }
+  same: [label, fontSizePx, color, contrast, landmark, belowFold]
+task:
+  id: fixture-unnamed-icon
+  prompt: >
+    You need the paperwork for the prints you bought most recently, for your records.
+  scentGoal: >
+    I bought some prints at the start of the month and I need proof of what I paid, for my household accounts. I
+    expect the site to keep a record of my past purchases with the price and date, and to let me open or save a
+    copy of it. I do not want to buy anything or change anything, only get that record.
+  success: { kind: url, matches: '/fixtures/unnamed-icon/receipt\.html$' }
+  keyElements: ['#receipt']
+  necessity: want
+  maxActions: 25
+solution:
+  - { click: '#receipt' }

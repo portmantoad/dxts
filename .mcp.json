@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "peeper": {
+      "command": "node_modules/.bin/tsx",
+      "args": [
+        "packages/peeper/src/cli.ts",
+        "mcp"
+      ]
+    },
+    "homunculus": {
+      "command": "node_modules/.bin/tsx",
+      "args": [
+        "packages/homunculus/src/mcp/main.ts"
+      ],
+      "env": {
+        "HOMUNCULUS_MCP_AGENT_TOOLS": "1"
+      }
+    }
+  }
+}

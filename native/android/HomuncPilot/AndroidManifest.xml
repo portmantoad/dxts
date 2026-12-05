@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The pilot site's booking app for Android, as native/ios/HomuncPilot is for iOS. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.homunculus.pilot">
+    <!-- (targets 34: at 35 and over Android draws the content under the action bar unless the app handles the insets, and
+         this app is a twin of the iOS pilot, not a test of that) -->
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+    <application android:label="Classes" android:theme="@android:style/Theme.Material.Light.DarkActionBar">
+        <activity android:name=".ClassesActivity" android:label="This week's classes" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".BookingActivity" android:label="Book" android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

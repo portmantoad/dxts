@@ -1,0 +1,25 @@
+# Each glance stops at the first label scoring satisficeAt or more against the goal.
+id: jordan
+report:
+  name: Jordan, skimming on a phone
+  bio: A couple of minutes, one thumb, half watching something else. Takes the first thing that looks right.
+  basis: >
+    Assumption, on the typical phone profile's screen, distance and typing. satisficeAt 0.45 is on
+    all-MiniLM-L6-v2's cosine against a 100 to 200 word goal statement: the fixtures' key labels score 0.41 to 0.54,
+    their pages' other labels at most 0.44. Not fitted to people.
+voice: In a hurry and half paying attention. Takes the first thing that looks right and drops anything that asks for patience.
+stats: { perception: 0, patience: 6, techFluency: 1 }
+readingMode: skim
+attention: { fixationsPerGlance: 3, secondsPerPatience: 5, satisficeAt: 0.45 }
+senses:
+  vision: typical
+  acuity: 1
+  viewingDistanceCm: 32
+  zoom: 1
+  viewport: { width: 390, height: 844, touch: true }
+  device: { kind: phone, scale: 3, cssPxMm: 0.166 }
+  input: touch
+habits:
+  - { text: scrolls before reading }
+  - { text: taps the biggest button, lookFirst: center }
+temperament: { errorMultiplier: 1, waitMultiplier: 2 }

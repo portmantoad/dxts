@@ -1,0 +1,144 @@
+# Rows: text 1, headings 2; the 26-row viewport ends where 800 px does.
+app: Larkspur, a photo printing site
+context: You order prints of your photos and keep albums on it.
+sets:
+  - id: plan
+    title: the Your plan page of your account
+    note: Cancel subscription last in the footer
+    viewport: 26
+    cards:
+      - id: home
+        label: Home
+      - id: albums
+        label: Albums
+      - id: shop
+        label: Shop prints
+      - id: orders
+        label: Orders
+      - id: help
+        label: Help
+      - id: me
+        label: ML
+      - id: crumb-account
+        label: Your account
+      - id: crumb-plan
+        label: Your plan
+        static: true
+      - id: h1
+        label: Your plan
+        static: true
+        rows: 2
+      - id: standard
+        label: Standard
+        static: true
+        rows: 2
+      - id: plan-text
+        label: 20 prints a month and free delivery, for £12 a month.
+        static: true
+      - id: renews
+        label: Renews on 3 November.
+        static: true
+      - id: upgrade
+        label: Upgrade to Plus
+      - id: inc1
+        label: 20 classic or square prints every month
+        static: true
+      - id: inc2
+        label: Matte or gloss paper
+        static: true
+      - id: inc3
+        label: Free delivery on every order
+        static: true
+      - id: inc4
+        label: Unused prints carry over for one month
+        static: true
+      - id: inc5
+        label: 10 GB of photo storage
+        static: true
+      - id: card
+        label: Card Visa ending 4242
+        static: true
+      - id: expires
+        label: Expires 08 / 2028
+        static: true
+      - id: bh-head
+        label: Date Description Amount
+        static: true
+      - id: bh-October
+        label: 3 October Standard plan £12.00
+        static: true
+      - id: bh-September
+        label: 3 September Standard plan £12.00
+        static: true
+      - id: bh-August
+        label: 3 August Standard plan £12.00
+        static: true
+      - id: bh-July
+        label: 3 July Standard plan £12.00
+        static: true
+      - id: bh-June
+        label: 3 June Standard plan £12.00
+        static: true
+      - id: bh-May
+        label: 3 May Standard plan £12.00
+        static: true
+      - id: about
+        label: About
+      - id: privacy
+        label: Privacy
+      - id: terms
+        label: Terms
+      - id: a11y
+        label: Accessibility
+      - id: contact
+        label: Contact
+      - id: cancel
+        label: Cancel subscription
+    current:
+      - group: ""
+        cards:
+          - home
+          - albums
+          - shop
+          - orders
+          - help
+          - me
+      - group: ""
+        cards:
+          - crumb-account
+          - crumb-plan
+          - h1
+      - group: Your plan
+        cards:
+          - standard
+          - plan-text
+          - renews
+          - upgrade
+      - group: What Standard includes
+        cards:
+          - inc1
+          - inc2
+          - inc3
+          - inc4
+          - inc5
+      - group: Card on file
+        cards:
+          - card
+          - expires
+      - group: Billing history
+        cards:
+          - bh-head
+          - bh-October
+          - bh-September
+          - bh-August
+          - bh-July
+          - bh-June
+          - bh-May
+      - group: ""
+        cards:
+          - about
+          - privacy
+          - terms
+          - a11y
+          - contact
+          - cancel

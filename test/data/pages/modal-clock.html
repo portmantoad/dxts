@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Modal clock – Test</title><link rel="stylesheet" href="/fixtures/shared/app.css">
+<style>body { font-size: 18px; margin: 24px } .back p { margin: 4px 0 } .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.3) }
+  .dlg { position: fixed; left: 24px; top: 60px; padding: 16px; background: #fff; width: 320px }</style></head>
+<body>
+<main class="back"><h1>Setup</h1><button id="open" type="button">Time in session</button>
+  <p>Compassionate</p><p>Playful</p><p>Spacious</p><p>Effortless</p></main>
+<script>
+  // A modal dialog that moves focus into itself; its options sit over the page's text.
+  document.getElementById('open').addEventListener('click', () => {
+    document.body.insertAdjacentHTML('beforeend', `<div class="overlay"><div class="dlg" role="dialog" aria-modal="true" aria-label="Session Clock">
+      <div role="radiogroup" aria-label="Clock mode"><button type="button" role="radio" aria-checked="true" id="elapsed">Time in session</button>
+      <button type="button" role="radio" aria-checked="false" id="timer">Timer</button></div></div></div>`);
+    document.getElementById('elapsed').focus();
+    document.getElementById('timer').addEventListener('click', (e) => { e.target.setAttribute('aria-checked', 'true'); document.body.dataset.mode = 'timer'; });
+  });
+</script>
+</body>
+</html>

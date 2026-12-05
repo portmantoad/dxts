@@ -1,0 +1,33 @@
+id: input-lost
+problem: input-lost
+summary: >
+  A five-field print order: photo, size, paper, address and postcode. The postcode needs a space. When it is
+  rejected, the broken twin clears every field; the fixed twin keeps them and marks only the postcode. The message,
+  the page and every element are the same in both. The archetype's postcode is written without a space, so a
+  persona who types it as given meets the error once.
+expectedTag: Damage spike
+planted:
+  broken: { clearsOnError: true }
+  fixed: { clearsOnError: false }
+  same: [label, fontSizePx, color, contrast, landmark, belowFold]
+task:
+  id: fixture-input-lost
+  prompt: >
+    You'd like a big copy of the picture of the roses, on paper that isn't shiny, sent to your home.
+  scentGoal: >
+    I have a picture of the roses in my garden that I am proud of and I want a large copy of it to hang on the
+    wall. I do not like shiny prints because they catch the light, so I want the dull kind of paper. It should be
+    sent to my home address. I expect to pick the picture, choose how big it is and what paper it is on, give my
+    address, and then confirm. At the end I want to see that the order went through. I do not want to change my
+    plan or anything about my account, and I do not want more than one copy.
+  success: { kind: url, matches: '/fixtures/input-lost/placed\.html\?photo=garden&size=large&paper=matte&' }
+  keyElements: ['#place-order']
+  necessity: want
+  maxActions: 30
+solution:
+  - { select: '#photo', value: garden }
+  - { select: '#size', value: large }
+  - { select: '#paper', value: matte }
+  - { fill: '#address', value: '4 Mill Lane, Hollins' }
+  - { fill: '#postcode', value: AB1 2CD }
+  - { click: '#place-order' }

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Notes – Test</title>
+<style>body{margin:0;font:16px system-ui;background:#fff;color:#111} main{padding:24px} .notice{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;padding:8px 16px;background:#222;color:#fff}
+.notice button{font:inherit}</style></head>
+<body><main><h1>A note</h1><p id="state">The note is here.</p><button id="del">Delete the note</button></main>
+<script>
+document.getElementById('del').onclick = () => {
+  document.getElementById('state').textContent = 'The note was deleted.';
+  const n = document.createElement('div'); n.className = 'notice'; n.setAttribute('role', 'status');
+  n.innerHTML = '<span>Deleted the note.</span><button id="undo">Undo</button>';
+  document.body.append(n);
+  document.getElementById('undo').onclick = () => { document.getElementById('state').textContent = 'The note is back.'; n.remove(); };
+  setTimeout(() => n.remove(), 6000);
+};
+</script></body></html>

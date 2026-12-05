@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resource ids, so UIAutomator shows them (resource-id) as the iOS app's accessibility identifiers. -->
+<resources>
+    <item type="id" name="name" />
+    <item type="id" name="email" />
+    <item type="id" name="mobile" />
+    <item type="id" name="error" />
+    <item type="id" name="reserve" />
+    <item type="id" name="booked" />
+</resources>

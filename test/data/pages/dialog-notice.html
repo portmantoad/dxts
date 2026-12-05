@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Settings – Test</title>
+<style>body{margin:0;font:16px system-ui;background:#fff;color:#111} main{padding:24px} .big{height:420px;background:#eee;margin:16px 0}
+dialog{border:1px solid #888;padding:24px} .notice{position:fixed;left:16px;bottom:16px;padding:6px 12px;background:#222;color:#fff;font-size:15px}</style></head>
+<body><main><h1>A picture</h1><button id="open">Open settings</button><div class="big"></div><p>Some words about the picture, in the middle of the page.</p></main>
+<dialog id="d" aria-label="Settings"><h2>Settings</h2><p>Make it warmer.</p><button id="apply">Apply</button></dialog>
+<script>
+const d = document.getElementById('d');
+document.getElementById('open').onclick = () => d.showModal();
+document.getElementById('apply').onclick = () => { d.close(); const n = document.createElement('div'); n.className = 'notice'; n.setAttribute('role', 'status'); n.textContent = 'Settings applied to the picture.'; document.body.append(n); };
+</script></body></html>

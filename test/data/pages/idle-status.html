@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Message sent</title>
+<style>body { font: 17px/24px system-ui; margin: 48px; }</style></head>
+<body><main>
+  <h1>Message the designer</h1>
+  <button id="send" type="button" style="font-size: 24px; padding: 12px 24px">Send</button>
+  <p id="status" role="status"></p>
+  <script>
+    // A finished action whose confirmation mentions a "working day": not work going on.
+    document.getElementById('send').onclick = () => { document.getElementById('status').textContent = 'Sent. Mira usually replies within a working day, by email.'; };
+  </script>
+</main></body></html>

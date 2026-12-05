@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Sliders – Test</title><link rel="stylesheet" href="/fixtures/shared/app.css">
+<style>label { display: block; margin: 24px 0 8px; font-size: 20px } input[type=range] { width: 320px }
+  [role=slider] { display: inline-block; width: 320px; height: 20px; background: #ddd }</style></head>
+<body>
+<main>
+  <h1>Your session</h1>
+  <label for="guidance">Guidance</label>
+  <input type="range" id="guidance" min="0" max="4" step="1" value="2">
+  <label id="warmth-label">Warmth</label>
+  <div role="slider" id="warmth" tabindex="0" aria-labelledby="warmth-label" aria-valuemin="0" aria-valuemax="10" aria-valuenow="5"></div>
+</main>
+<script>
+  const w = document.getElementById('warmth');
+  w.addEventListener('keydown', (e) => {
+    const v = Number(w.getAttribute('aria-valuenow'));
+    const n = e.key === 'Home' ? 0 : e.key === 'End' ? 10 : e.key === 'ArrowRight' ? Math.min(10, v + 1) : e.key === 'ArrowLeft' ? Math.max(0, v - 1) : v;
+    if (n !== v) { e.preventDefault(); w.setAttribute('aria-valuenow', String(n)); }
+  });
+</script>
+</body>
+</html>

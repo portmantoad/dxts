@@ -1,0 +1,23 @@
+{
+  "name": "@dxts/bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test 'test/**/*.test.ts'"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@dxts/core": "workspace:*",
+    "@dxts/perceive": "workspace:*",
+    "@playwright/mcp": "0.0.83",
+    "playwright": "^1.64.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7",
+    "@dxts/cardshark": "workspace:*",
+    "@dxts/homunc": "workspace:*",
+    "@dxts/peeper": "workspace:*"
+  },
+  "license": "Apache-2.0"
+}

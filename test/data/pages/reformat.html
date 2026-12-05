@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Reformat – Test</title><style>body{font:16px system-ui;padding:24px}</style></head>
+<body><h1>Exposure</h1><label>Exposure <input id="ev" type="text" value="0.00 EV"></label> <button id="ok">Apply</button>
+<label>Name <input id="name" type="text"></label> <button id="clear">Clear the name</button>
+<script>const ev = document.getElementById('ev'); ev.addEventListener('change', () => { const v = parseFloat(ev.value); if (!isNaN(v)) ev.value = v.toFixed(2) + ' EV'; });
+document.getElementById('clear').onclick = () => { document.getElementById('name').value = ''; };</script></body></html>

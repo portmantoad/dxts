@@ -1,0 +1,14 @@
+id: occasional-printer
+report:
+  name: Occasional printer
+  bio: Orders a few prints a year, mostly for presents.
+  basis: written by hand for the card sort's check, Oct 2026
+context: Orders a few prints a year, mostly for presents, and changes a setting only when something goes wrong.
+domainKnowledge: 0
+knowledge:
+  familiar: [email, password, account, prints, order, delivery]
+  unfamiliar: []
+  habits: []
+timePressure: 1
+goals: []
+source: manual

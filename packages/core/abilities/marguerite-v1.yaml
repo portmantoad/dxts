@@ -1,0 +1,25 @@
+# Marguerite before calibration against low-vision data, kept to rerun older results; the current one is
+# marguerite.yaml.
+id: marguerite-v1
+report:
+  name: Marguerite, 71, retired bookkeeper
+  bio: >
+    Low vision from macular degeneration; reads with the browser zoomed to 200 %. Careful, reads everything,
+    distrusts anything that looks like an ad. Calls her daughter when stuck.
+  basis: >
+    assumption, Oct 2026. Acuity 0.3 (about 20/67) sits at WHO's moderate visual impairment boundary (worse than
+    6/18); 200 % is WCAG's resize benchmark.
+voice: Careful and thorough. Distrusts anything that looks like an ad and looks for help before guessing.
+stats: { perception: -2, patience: 10, techFluency: -2 }
+readingMode: thorough
+attention: { fixationsPerGlance: 8, secondsPerPatience: 20 }
+senses:
+  vision: blurredVision
+  acuity: 0.3
+  viewingDistanceCm: 55
+  zoom: 2
+  viewport: { width: 1280, height: 800, touch: false }
+  input: mouse
+habits:
+  - { text: looks for a Help link first }
+temperament: { errorMultiplier: 1.5, waitMultiplier: 1 }

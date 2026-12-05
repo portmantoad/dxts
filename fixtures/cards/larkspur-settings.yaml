@@ -1,0 +1,163 @@
+# The card sort's check. broken: "Change email" under Printing defaults, which the closed sort should flag; fixed:
+# nothing misgrouped; nonsense: made-up labels, agreement at about chance.
+# Sorters never see a set's note.
+app: Larkspur, a photo printing site
+context: You order prints of your photos and keep albums on it.
+sets:
+  - id: settings-broken
+    title: the settings on your account page
+    note: '"Change email" filed under Printing defaults'
+    cards:
+      - id: email
+        label: Change email
+      - id: password
+        label: Change password
+      - id: name
+        label: Your name
+      - id: paper
+        label: Default paper
+      - id: size
+        label: Default print size
+      - id: border
+        label: White border
+      - id: colour
+        label: Colour correction
+      - id: addresses
+        label: Delivery addresses
+      - id: history
+        label: Order history
+      - id: invoices
+        label: Invoices
+      - id: marketing
+        label: Marketing emails
+      - id: texts
+        label: Order updates by text
+      - id: newsletter
+        label: Newsletter
+      - id: delete
+        label: Delete account
+      - id: download
+        label: Download your data
+    current:
+      - group: Account
+        cards:
+          - password
+          - name
+      - group: Printing defaults
+        cards:
+          - email
+          - paper
+          - size
+          - border
+          - colour
+      - group: Orders and delivery
+        cards:
+          - addresses
+          - history
+          - invoices
+      - group: Notifications
+        cards:
+          - marketing
+          - texts
+          - newsletter
+      - group: More
+        cards:
+          - delete
+          - download
+        hidden: true
+  - id: settings-fixed
+    title: the settings on your account page
+    note: every card in its group
+    cards:
+      - id: email
+        label: Change email
+      - id: password
+        label: Change password
+      - id: name
+        label: Your name
+      - id: paper
+        label: Default paper
+      - id: size
+        label: Default print size
+      - id: border
+        label: White border
+      - id: colour
+        label: Colour correction
+      - id: addresses
+        label: Delivery addresses
+      - id: history
+        label: Order history
+      - id: invoices
+        label: Invoices
+      - id: marketing
+        label: Marketing emails
+      - id: texts
+        label: Order updates by text
+      - id: newsletter
+        label: Newsletter
+      - id: delete
+        label: Delete account
+      - id: download
+        label: Download your data
+    current: &a1
+      - group: Account
+        cards:
+          - email
+          - password
+          - name
+      - group: Printing defaults
+        cards:
+          - paper
+          - size
+          - border
+          - colour
+      - group: Orders and delivery
+        cards:
+          - addresses
+          - history
+          - invoices
+      - group: Notifications
+        cards:
+          - marketing
+          - texts
+          - newsletter
+      - group: More
+        cards:
+          - delete
+          - download
+        hidden: true
+  - id: settings-nonsense
+    title: the settings on your account page
+    note: the fixed set with made-up labels
+    cards:
+      - id: email
+        label: Brindle vosk
+      - id: password
+        label: Quopha
+      - id: name
+        label: Marrow tell
+      - id: paper
+        label: Plindet
+      - id: size
+        label: Sorvane
+      - id: border
+        label: Gubbery
+      - id: colour
+        label: Trask fennel
+      - id: addresses
+        label: Ulmotry
+      - id: history
+        label: Dravish
+      - id: invoices
+        label: Kelpine
+      - id: marketing
+        label: Wobblet
+      - id: texts
+        label: Snarvel keet
+      - id: newsletter
+        label: Fendrow
+      - id: delete
+        label: Pallister ock
+      - id: download
+        label: Yemmity
+    current: *a1

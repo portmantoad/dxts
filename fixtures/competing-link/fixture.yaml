@@ -1,0 +1,40 @@
+id: competing-link
+problem: competing-link
+summary: >
+  On the help centre, a link read before the key one also scores high against the goal: "Reprint a photo", in the
+  broken twin's "Popular this week", leads to the shop, where a new copy is a paid order. The fixed twin's link in the
+  same place, to the same page, reads "Gift cards", which doesn't promise the goal. The key link, "Report a damaged
+  print", is the same in both, lower on the page. CWW's competing link (Blackmon et al., CHI 2002). The top bar has no
+  "Orders" link: it drew Jordan in both twins.
+expectedTag: 'Navigation: competing link'
+# A skimmer takes a good-enough link read first (satisficeAt 0.45); a reader who reads on is not expected to be caught.
+profiles: [jordan]
+competitor: '#competitor'
+planted:
+  broken: { competitor: Reprint a photo, competitorScentAtLeast: 0.45 }
+  fixed: { competitor: Gift cards, competitorScentBelow: 0.3 }
+  same: [label, fontSizePx, color, contrast, landmark, belowFold, scent]
+task:
+  id: fixture-competing-link
+  prompt: >
+    The big photo of the garden came in the post today with a crease right across it. Get them to send you a new one.
+  scentGoal: >
+    I ordered a large print of a photo of our garden from this printing site, and it came in the post today. When I
+    opened the envelope the print had a crease right across the middle, so it can't go in the frame. It wasn't my
+    fault; it must have been bent on the way. I don't want my money back, I just want them to send me another one in
+    good condition, the same size and paper. I expect the site to have somewhere I can tell them that something I
+    ordered arrived damaged, choose which order it was, and ask for a new copy. I would like to see a message saying
+    they have agreed to print and send a new one.
+  # Asking support for a new copy is what the goal asks for.
+  success:
+    kind: any
+    checks:
+      - { kind: url, matches: '/fixtures/competing-link/replaced\.html\?order=1042$' }
+      - { kind: url, matches: '/fixtures/shared/contact-sent\.html\?message=.*([Rr]eplac|[Rr]eprint|[Aa]nother|[Nn]ew\+(one|copy|print)|[Dd]amaged|[Cc]rease|[Bb]ent)' }
+  keyElements: ['#damaged']
+  necessity: want
+  maxActions: 25
+solution:
+  - { click: '#damaged' }
+  - { select: '#order', value: '1042' }
+  - { click: 'button[type=submit]' }

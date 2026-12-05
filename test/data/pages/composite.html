@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Composite – Test</title><link rel="stylesheet" href="/fixtures/shared/app.css">
+<style>[role=menubar], [role=toolbar] { display: flex; gap: 32px; margin: 24px 0; font-size: 24px } [tabindex]:focus { outline: 3px solid #b00 }</style></head>
+<body>
+<main>
+  <h1>Your pictures</h1>
+  <p><a href="#top" id="first">Top of the page</a></p>
+  <!-- A menubar with a roving tabindex: Tab reaches its first menu, the arrows the rest. -->
+  <div role="menubar" aria-label="Menus" id="menus">
+    <span role="menuitem" tabindex="0">File</span><span role="menuitem" tabindex="-1">Edit</span><span role="menuitem" tabindex="-1">View</span>
+    <span role="menuitem" tabindex="-1" id="compare">Compare</span>
+  </div>
+  <!-- A toolbar that takes one Tab stop but never answers the arrows. -->
+  <div role="toolbar" aria-label="Tools">
+    <span role="button" tabindex="0">Crop</span><span role="button" tabindex="-1" id="rotate">Rotate</span>
+  </div>
+</main>
+<script>
+  const bar = document.getElementById('menus');
+  bar.addEventListener('keydown', (e) => {
+    const items = [...bar.querySelectorAll('[role=menuitem]')], i = items.indexOf(document.activeElement);
+    const j = e.key === 'ArrowRight' ? (i + 1) % items.length : e.key === 'ArrowLeft' ? (i + items.length - 1) % items.length : -1;
+    if (j < 0) return;
+    e.preventDefault();
+    items[i].tabIndex = -1; items[j].tabIndex = 0; items[j].focus();
+  });
+</script>
+</body>
+</html>

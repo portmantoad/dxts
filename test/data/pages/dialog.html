@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Settings – Test</title><link rel="stylesheet" href="/fixtures/shared/app.css"></head>
+<body>
+<main>
+  <h1>Your settings</h1>
+  <p><button id="open" class="button" type="button">Open settings</button></p>
+  <div id="dlg" role="dialog" aria-label="Settings" class="card" hidden>
+    <h2>Settings</h2>
+    <p>Notices go to your email.</p>
+    <button id="close" class="button" type="button">Close</button>
+  </div>
+</main>
+<script>
+  // Closing drops focus: the bug a keyboard user meets.
+  document.getElementById('open').addEventListener('click', () => { const d = document.getElementById('dlg'); d.hidden = false; document.getElementById('close').focus(); });
+  document.getElementById('close').addEventListener('click', () => { document.getElementById('dlg').hidden = true; document.activeElement.blur(); });
+</script>
+</body>
+</html>

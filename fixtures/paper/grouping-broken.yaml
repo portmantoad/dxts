@@ -1,0 +1,70 @@
+# "Change email" under Printing defaults; from fixtures/cards/larkspur-settings.yaml.
+app: Larkspur, a photo printing site
+context: You order prints of your photos and keep albums on it.
+sets:
+  - id: settings
+    title: the settings on your account page
+    note: '"Change email" under Printing defaults'
+    viewport: 16
+    cards:
+      - id: email
+        label: Change email
+      - id: password
+        label: Change password
+      - id: name
+        label: Your name
+      - id: paper
+        label: Default paper
+      - id: size
+        label: Default print size
+      - id: border
+        label: White border
+      - id: colour
+        label: Colour correction
+      - id: addresses
+        label: Delivery addresses
+      - id: history
+        label: Order history
+      - id: invoices
+        label: Invoices
+      - id: marketing
+        label: Marketing emails
+      - id: texts
+        label: Order updates by text
+      - id: newsletter
+        label: Newsletter
+      - id: delete
+        label: Delete account
+      - id: download
+        label: Download your data
+    current:
+      - group: Account
+        cards: &a1
+          - password
+          - name
+        more: *a1
+      - group: Printing defaults
+        cards: &a2
+          - email
+          - paper
+          - size
+          - border
+          - colour
+        more: *a2
+      - group: Orders and delivery
+        cards: &a3
+          - addresses
+          - history
+          - invoices
+        more: *a3
+      - group: Notifications
+        cards: &a4
+          - marketing
+          - texts
+          - newsletter
+        more: *a4
+      - group: More
+        cards: &a5
+          - delete
+          - download
+        more: *a5

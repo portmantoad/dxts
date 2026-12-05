@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Menu – Test</title>
+<style>body{margin:0;font:16px system-ui;background:#fff;color:#111} header{display:flex;gap:16px;padding:8px 16px;border-bottom:1px solid #ccc}
+.menu{position:absolute;left:200px;top:44px;background:#fff;border:1px solid #888;display:flex;flex-direction:column;padding:4px 0}
+.menu button{border:0;background:none;text-align:left;padding:6px 16px;font:inherit} main{padding:16px} .big{height:500px;background:#eee;margin:16px 0}</style></head>
+<body><header><button>File</button><button>Edit</button><button id="compare" aria-expanded="false" aria-haspopup="menu">Compare</button><button>Recipes</button></header>
+<main><h1>A picture</h1><div class="big"></div><p>Settings for the picture are on the right, a long way from the menu.</p></main>
+<script>document.getElementById('compare').onclick = () => { const m = document.createElement('div'); m.className = 'menu'; m.setAttribute('role', 'menu');
+for (const t of ['Before and after', 'Split with a divider', 'Save a version']) { const b = document.createElement('button'); b.setAttribute('role', 'menuitem'); b.textContent = t; m.append(b); }
+document.body.append(m); document.getElementById('compare').setAttribute('aria-expanded', 'true'); };</script></body></html>
