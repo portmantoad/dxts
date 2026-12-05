@@ -1,9 +1,11 @@
 // Browser contexts that match an ability profile's senses.
 import { existsSync, readdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
-import { resolve, sep } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { chromium, type Browser, type BrowserContext, type Page, type Response } from 'playwright';
 import type { AbilityProfile } from '@dxts/core/types.ts';
+import { PlainError } from '@dxts/core/plain-error.ts';
 
 // 200 % zoom on a 1280 px window is a 640 px CSS viewport at device scale 2.
 export function cssViewport(ability: AbilityProfile): { width: number; height: number } {
@@ -21,14 +23,23 @@ export function cssViewport(ability: AbilityProfile): { width: number; height: n
 export function launchBrowser(o: { url?: string; args?: string[]; bundled?: boolean } = {}): Promise<Browser> {
   const channel = o.bundled ? undefined : browserChannel(o.url);
   return chromium.launch({ ...(channel ? { channel } : {}), chromiumSandbox: true, args: ['--use-fake-device-for-media-stream', ...(o.args ?? [])] })
-    .catch((e: Error) => { throw sandboxed(e) ?? e; });
+    .catch((e: Error) => { throw sandboxed(e) ?? notInstalled(e) ?? e; });
 }
 
 // Chromium can't start inside a macOS sandbox that denies Mach port registration, as Claude Code's Bash sandbox does.
 export function sandboxed(e: Error): Error | undefined {
   if (!/MachPortRendezvous|bootstrap_check_in/.test(e.message)) return undefined;
-  return new Error('Chromium could not start: this shell is sandboxed (on macOS, Claude Code\'s sandbox blocks it). '
+  return new PlainError('Chromium could not start: this shell is sandboxed (on macOS, Claude Code\'s sandbox blocks it). '
     + 'Use homunc\'s MCP tools, which run outside the sandbox, or add "homunc *" to sandbox.excludedCommands and run homunc as a plain command, without pipes or redirects.');
+}
+
+// Each Playwright version needs its own Chromium build, so a fresh install or an upgrade usually needs one download.
+export function notInstalled(e: Error): Error | undefined {
+  if (!/Executable doesn't exist/.test(e.message)) return undefined;
+  const pkg = createRequire(import.meta.url).resolve('playwright/package.json');
+  return new PlainError(`Playwright's Chromium isn't installed for the Playwright this tool uses. Install it with:\n\n`
+    + `  node "${join(dirname(pkg), 'cli.js')}" install chromium\n\n`
+    + '`dxts doctor` checks this and the rest of the setup.');
 }
 
 // Waits for the page to settle: a single-page app is otherwise read before it has drawn anything.

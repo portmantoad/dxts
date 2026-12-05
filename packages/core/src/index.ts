@@ -24,3 +24,4 @@ export * from './runners/choose.ts';
 export * from './fixtures.ts';
 export * from './triage.ts';
 export * from './ci.ts';
+export * from './plain-error.ts';

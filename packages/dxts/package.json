@@ -1,6 +1,6 @@
 {
   "name": "@dxts/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "dxts (Drew's eXperience Testing Suite): cardshark, peeper, and homunculus with one setup command",
   "license": "Apache-2.0",
   "repository": {

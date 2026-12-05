@@ -18,7 +18,7 @@ const json = (v: unknown) => text(JSON.stringify(v, null, 2));
 
 export function createNitpickerServer(store: ReviewStore, complete?: Complete, o: { agentTools?: boolean } = {}): McpServer {
   const agentTools = o.agentTools ?? process.env.HOMUNCULUS_MCP_AGENT_TOOLS === '1';
-  const server = new McpServer({ name: 'peeper', version: '0.1.0' }, agentTools ? {} : { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: 'peeper', version: '0.1.1' }, agentTools ? {} : { instructions: INSTRUCTIONS });
   const cleanRoom = complete ?? defaultComplete();
   const loops = new DesignLoops(store, cleanRoom, store.recordDir);
 

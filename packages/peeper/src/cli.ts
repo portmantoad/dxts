@@ -32,6 +32,9 @@ import { layoutsFor, layoutScript, layoutsMarkdown, loadLayouts, rankLayouts, ty
 import { lintLabels, loadPage, pagePath, sought, wordsMarkdown, type PageWords, type WordsRun } from './words.ts';
 import { startNitpickerMcp } from './mcp.ts';
 import { help } from './help.ts';
+import { printPlainErrors } from '@dxts/core/plain-error.ts';
+
+printPlainErrors();
 
 async function lintCommand(target: string, gridSpec: string | undefined, ci: { json: boolean; failOn?: string }): Promise<void> {
   const level = parseFailOn(ci.failOn, 'firm');

@@ -1,6 +1,6 @@
 {
   "name": "@dxts/cardshark",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "CardShark: pre-UI information architecture, card sorting, tree tests, screen flows and paper tests",
   "license": "Apache-2.0",
   "repository": {

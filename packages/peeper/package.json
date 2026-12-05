@@ -1,6 +1,6 @@
 {
   "name": "@dxts/peeper",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Peeper: single-screen visual lint, component stress tests, attention clutter, first-click, design tokens and screen critique",
   "license": "Apache-2.0",
   "repository": {

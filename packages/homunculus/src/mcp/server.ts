@@ -33,7 +33,7 @@ const json = (v: unknown) => text(JSON.stringify(v, null, 2));
 
 export function createServer(store: RunStore, complete?: Complete, o: { agentTools?: boolean } = {}): McpServer {
   const agentTools = o.agentTools ?? (process.env.DXTS_MCP_AGENT_TOOLS === '1' || process.env.HOMUNCULUS_MCP_AGENT_TOOLS === '1');
-  const server = new McpServer({ name: 'homunculus', version: '0.1.0' }, agentTools ? {} : { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: 'homunculus', version: '0.1.1' }, agentTools ? {} : { instructions: INSTRUCTIONS });
   const cleanRoom = complete ?? defaultComplete();
   const jobs = new CliJobs(store.root);
   const job = async (args: (string | false | undefined)[]) => text(`Job ID: ${await jobs.start(args.filter((a): a is string => !!a))}\nPoll job_status with it.`);

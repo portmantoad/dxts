@@ -129,3 +129,13 @@ it('says what to do when a sandbox stops Chromium starting', async () => {
   assert.match(e!.message, /sandboxed.*MCP tools.*excludedCommands/);
   assert.equal(sandboxed(new Error('net::ERR_CONNECTION_REFUSED')), undefined);
 });
+
+it('says how to install Chromium when Playwright has no build for its version, as a plain error', async () => {
+  const { notInstalled } = await import('@dxts/perceive/browser/session.ts');
+  const { PlainError } = await import('@dxts/core/plain-error.ts');
+  const e = notInstalled(new Error("browserType.launch: Executable doesn't exist at /Users/x/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell"));
+  assert.ok(e instanceof PlainError);
+  assert.match(e.message, /node ".*playwright[/\\]cli\.js" install chromium/);
+  assert.match(e.message, /dxts doctor/);
+  assert.equal(notInstalled(new Error('net::ERR_CONNECTION_REFUSED')), undefined);
+});

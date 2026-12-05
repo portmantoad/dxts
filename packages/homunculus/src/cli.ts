@@ -32,6 +32,9 @@ import { listRuns, runsMarkdown } from './report/runs-list.ts';
 import { recheck } from './report/recheck.ts';
 import { forImprovement, improvementsMarkdown, suggestFor, type Suggestion } from './report/suggest.ts';
 import { help } from './help.ts';
+import { printPlainErrors } from '@dxts/core/plain-error.ts';
+
+printPlainErrors();
 
 function provenance(): Record<string, unknown> {
   const git = (args: string) => { try { return execSync(`git ${args}`, { cwd: REPO, encoding: 'utf8' }).trim(); } catch { return ''; } };
