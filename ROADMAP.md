@@ -11,7 +11,7 @@ Small-lift, high-payoff work that removes first-run friction or delivers instant
 - **Packaged GitHub Action & CI recipe:** Wrap the existing `--json` and `--fail-on` flags in a drop-in PR Action with pass/fail exit codes, cached normalized keys, and PR summary comments (highest repeated ask across both card sorts).
 - **Dark-mode & theme pass (`peeper`):** Run `peeper lint` and `peeper components` across `prefers-color-scheme: light` and `dark` (plus custom selectors like `[data-theme="dark"]`) in one command.
 - **Responsive breakpoint sweep (`peeper`):** Check a page across phone, tablet, and desktop widths in one command (overflow, target sizes, clipped text, controls pushed below the fold).
-- **Supported-models table:** Run the paired twin fixtures (and card-sort benchmark) across frontier and fast models from Anthropic, OpenAI, Gemini, and OpenRouter, publishing recall, false-alarm rate, and cost per run.
+- **Multi-model tuning & supported-models table (starting with Gemini 4 Neon):** Calibrate and tune persona prompts, effort levels, and quitting behavior for models beyond Opus 5.5 — starting with **Gemini 4 Neon**, then frontier/fast models from Anthropic, OpenAI, Gemini, and OpenRouter. Run each against the paired twin fixtures (and card-sort benchmark) and publish recall, false-alarm rate, and cost per run.
 - **Lint controls personas touched:** Automatically include `peeper lint` failures for every control a persona clicked or typed into in the handoff, even when it didn't block the run.
 - **Smarter `recheck`:** Flag when a recheck never actually reached the failing step (e.g., typed valid input so a form-clear bug never fired) instead of reporting `gone`.
 
