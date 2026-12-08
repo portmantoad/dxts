@@ -1,6 +1,4 @@
-# DXTS
-
-<sub>Drew's eXperience Testing Suite</sub>
+# Drew's eXperience Testing Suite
 
 **Cheap usability testing for your vibecoded slop app**
 
