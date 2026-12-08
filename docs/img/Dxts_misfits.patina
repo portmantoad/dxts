@@ -1,0 +1,107 @@
+{
+  "name": "Dxts_misfits",
+  "source": {
+    "path": "/Users/andrewschorno/Downloads/Gemini_Generated_Image_cesz73cesz73cesz.jpeg",
+    "crop": {
+      "turns": 0,
+      "flip_h": false,
+      "flip_v": false,
+      "straighten": 0,
+      "rect": [
+        101,
+        283,
+        2531,
+        1008
+      ]
+    }
+  },
+  "recipe": {
+    "width_mm": 180,
+    "seed": 3,
+    "stages": [
+      {
+        "stage": "hue_chroma",
+        "hue": 18,
+        "id": "4a05001a",
+        "enabled": true,
+        "chroma": -13
+      },
+      {
+        "stage": "fax",
+        "mode": "text",
+        "id": "9f52f113",
+        "enabled": true,
+        "original_brightness": 17,
+        "errors": 0,
+        "feed": 0.05,
+        "wear": 0.05,
+        "fine": true,
+        "paper_visible": 0
+      },
+      {
+        "stage": "adjust",
+        "id": "97a4b469",
+        "enabled": true,
+        "saturation": -100,
+        "curve": [
+          [
+            0,
+            0
+          ],
+          [
+            0.6615781250000001,
+            0.6943437500000001
+          ],
+          [
+            0.8914218750000001,
+            1
+          ]
+        ]
+      },
+      {
+        "stage": "motion",
+        "mode": "flipbook",
+        "id": "6839f073",
+        "enabled": true,
+        "amount": 0.0003
+      },
+      {
+        "stage": "hand_colour",
+        "id": "417da662",
+        "enabled": true,
+        "inks": [
+          "vermilion",
+          {
+            "ink": "#b1dd8c",
+            "plate": "#97f09a"
+          },
+          {
+            "ink": "prussian_blue",
+            "plate": "#736ebd"
+          }
+        ]
+      }
+    ],
+    "design_width": 2720
+  },
+  "patina": 5,
+  "output": {
+    "width": 1200,
+    "format": "png",
+    "print_dpi": null,
+    "clip": {
+      "fps": 10,
+      "seconds": 1
+    }
+  },
+  "view": {
+    "selected": "9f52f113",
+    "loupe": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "mode": "fit",
+    "frame": 0,
+    "in_out": null
+  }
+}
