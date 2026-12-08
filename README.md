@@ -1,43 +1,24 @@
-# dxts
+# DXTS
 
-**Usability testing for apps that will never get user testing.**
+<sub>Drew's eXperience Testing Suite</sub>
 
-Most software ships without anyone watching a real person use it: side projects, internal tools, early startups,
-apps a coding agent built last week. dxts gives you the next best thing. Simulated people, each with a stated
-eyesight, pair of hands, reading pace and amount of patience, try real goals on a running build of your app. They
-miss what a real person with those limits would miss, and give up when that person would give up. Then dxts tells you
-where it happened, why, and which line of code to look at.
+**Cheap usability testing for your vibecoded slop app**
 
-dxts is three tools, one for each stage of a project. Each runs from the command line or as an MCP server, so your
-coding agent can drive it.
+The vibecoding revolution is upon us: everyone and their aunt is spinning up custom software in an explosion of creativity. The easy part is coming up with a great idea, the hard part is finding people to test out what you've built. Why not simulate them?
 
-![The three dxts mascots, left to right: cardshark, a sly blue shark holding a fanned hand of cards; peeper, a green walking eyeball glaring through a magnifying glass; and homunc, a grinning red goblin in goggles, wired to a backpack and hunched over a keyboard.](docs/img/Dxts_misfits.webp)
+DXTS is a set of 3 ai-powered companions to help you test out your app at different stages. Each runs from the command line or as an MCP server, so your coding agent is always in the driver's seat. The `dxts` command sets them up for Claude Code, Codex, Gemini or Cursor.
 
-- **`cardshark`: before there's a UI.** Test your app's structure from plain text: card sorts per user archetype,
-  navigation tree tests, task-flow walks and paper prototypes. No browser needed.
-- **`peeper`: one screen or a design system.** Point it at a URL and get design lint (contrast, type scale, spacing,
-  grid), component stress tests for keyboard and focus, clutter scores, first-click tests and grounded critique.
-  Most checks need no model at all.
-- **`homunc`: a running app.** Simulated personas play through real goals, turn by turn, within their limits. You
-  get ranked findings tied to source locations, replays, and a `recheck` to confirm each fix.
+![The three dxts mascots, left to right: cardshark, a sly blue shark holding a fanned hand of cards; peeper, a green walking eyeball glaring through a magnifying glass; and homunc, a grinning red homunculus in goggles, wired to a backpack and hunched over a keyboard.](docs/img/Dxts_misfits.webp)
 
-A fourth command, `dxts`, sets the others up for Claude Code, Codex, Gemini or Cursor.
-
-![One turn of a persona run. Top: the account page, with the "Change email" link circled. Bottom: what the low-vision persona could read from that turn's fixations. Her name, address and join date are sharp; the link beside the address is a smear.](docs/img/hero.png)
-
-<sub>Turn 14 of a run on one of the planted test pages described below. Marguerite has low vision and reads at 200 %
-zoom; her profile comes from published low-vision data. Her goal is to change her email. Top: the page. Bottom: what
-she could actually read on this turn. Her old address is sharp; the 11 px, 2.5:1 "Change email" link beside it is a
-smear. She tried Help, wrote to support, and gave up after 31 actions
-and 211 simulated seconds. On an otherwise identical page where the link is 16 px at 4.5:1, she was done in 6.</sub>
+- **`cardshark`: before there's a UI.** Test your app's structure from plain text and figure out how things should be organized: card sorts, navigation tree tests, task-flow walks and paper prototypes. No browser needed. Find exactly where a new feature belongs in the interface.
+- **`peeper`: mockups or a design system.** Point him at a URL and get feedback on the design. Most checks don't need a model: design lint (contrast, type scale, spacing, grid), component stress tests for keyboard and focus, clutter scores, and first-click tests. But he can also give first impressions of the design direction, what's not working, etc.
+- **`homunc`: a running app.** Fresh-context homunculi are given a harness that simulates human vision and inputs, and are asked to navigate your app to accomplish real-world goals. Find out exactly where they get confused, and where their limitations (blind and low-vision users, keyboard-only users, etc) cause problems.
 
 ## Why not just ask an AI to "use the app like a new user"?
 
-Because the AI is a terrible stand-in for a person. It reads the whole page's code at once, so it never misses a faint
-link, never loses its place on a long page, and never runs out of patience. It will happily report that everything
-is fine.
+The problem with the naive approach is that, even if you remember to not give it access to the full codebase, your agent will still read all of the page's code at once and never miss a faint link, lose its place on a long page, or run out of patience. It will happily report that everything works fine.
 
-dxts splits the job so the model can't cheat:
+DXTS splits the job up so the model can't cheat:
 
 - **Code decides what each persona can perceive.** A deterministic Director (TypeScript on Playwright) works out
   where the persona looks, which words are legible from there, and which controls they notice and can operate.
@@ -45,10 +26,22 @@ dxts splits the job so the model can't cheat:
   act on things the persona actually noticed.
 - **Success is checked in code**: a URL, an element, a request the page sent, or the app's own state. A persona
   saying "done" when it isn't is itself a finding.
+- **The model works in a clean room.** Each persona runs as a separate call from an empty temporary folder, so it
+  can't peek at your repository. A canary run checks for leaks.
 
 ## What it looks like
 
-Every run can be replayed turn by turn, and every replay shows its arithmetic. This is the turn in the image above:
+Every run can be replayed turn by turn, and every replay shows its arithmetic. 
+
+Turn 14 of a run on one of the [planted test pages](#does-it-actually-catch-problems). Marguerite has low vision and reads at 200%
+zoom; her profile comes from published low-vision data. Her goal is to change her email.
+
+![One turn of a persona run. Top: the account page, with the "Change email" link circled. Bottom: what the low-vision persona could read from that turn's fixations. Her name, address and join date are sharp; the link beside the address is a smear.](docs/img/hero.png)
+
+Top: the page. Bottom: what
+she could actually read on this turn. Her old address is sharp; the 11 px, 2.5:1 "Change email" link beside it is a
+smear. She tried Help, wrote to support, and gave up after 31 actions
+and 211 simulated seconds. On an otherwise identical page where the link is 16 px at 4.5:1, she was done in 6.
 
 ```text
 Turn 14 · 81.5 s · Patience 12/18
@@ -65,8 +58,7 @@ noticing #change-email: 0 % chance
   −10    the profile's eyesight
 ```
 
-A full playtest ends with ranked findings tied to source locations, a shareable handoff for whoever fixes them, a
-`recheck` command that reruns just the failing cases after a fix, and a before-and-after page for the pull request.
+A full playtest ends with ranked findings tied to source locations, a shareable handoff for whoever fixes them, a `recheck` command that reruns just the failing cases after a fix, and a before-and-after page for the pull request.
 
 ## Quick start
 
@@ -111,10 +103,10 @@ More detail: [`docs/how-it-works.md`](docs/how-it-works.md).
 
 ## Does it actually catch problems?
 
-To find out, dxts is tested against pairs of pages on a made-up photo printing shop. The **broken twin** has one
-planted usability problem. The **fixed twin** is identical except for that one property, and the test suite checks
-that at 1280 × 800 and at 200 % zoom. Each problem is run with the persona it should trip up. If the tool works, the
-broken twin should fail far more often than the fixed one.
+To keep it honest, DXTS is tested against pairs of pages on a made-up photo printing shop. The **broken twin** has
+one planted usability problem; the **fixed twin** is identical except for that one thing. Each pair is run with the
+persona the problem should trip up. If the simulation is worth anything, the broken twin should fail a lot more
+often than the fixed one.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/twins-dark.svg">
@@ -124,30 +116,10 @@ broken twin should fail far more often than the fixed one.
 <sub>Persona model Claude Opus 5.5 for every run. False alarms are counted too: 1 of 46 across fixed twins, baseline
 twins and null mutants.</sub>
 
-**Where it falls short is written down.** An icon button with no accessible name doesn't separate for the
-screen-reader persona, and neither do competing headings. A competing link changes where people go but not how many
-finish; showing that took 27 seeds per twin (p = 0.0001). [`docs/trust.md`](docs/trust.md) lists what each part is
-calibrated against and where it stops.
-
-## The tools in detail
-
-| Tool | Use it when | What it checks | Needs |
-|---|---|---|---|
-| **`cardshark`** | There's no UI yet | Card sorts per user archetype, IA lint and tree tests, flow walks, timed paper tests, product decisions side by side | YAML and text only, no browser |
-| **`peeper`** | You have one screen or a design system | Design lint (contrast, type scale, spacing, grid), component stress tests (Tab, focus, menus, sliders, names, narrow fit), clutter, what-if fixes, first-click tests, DTCG tokens, grounded critique | A URL or HTML file |
-| **`homunc`** | The app runs | Multi-turn persona playtests on real goals, ranked findings with source locations, a shareable handoff, `recheck` after a fix, a before-and-after page for the PR | A local or staging build |
-| **`dxts`** | Setting up | Writes MCP configs and skills for Claude Code, Codex, Gemini or Cursor; checks prerequisites | |
-
-```mermaid
-flowchart TB
-  agent["Coding agent: Claude Code, Codex, Gemini, Cursor"] -- MCP --> director
-  director["cardshark · peeper · homunc<br/>Director, deterministic"]
-  director -- Playwright --> app["Your app, local or staging"]
-  director <--> perceive["perceive: scanpaths, legibility, clock"]
-  director -- "what the persona sees" --> runner["Runner in a clean room:<br/>claude, codex or gemini CLI, or an API with a budget cap"]
-  runner -- "next action" --> director
-  director --> out["findings.json · handoff · replays"]
-```
+It doesn't catch everything, and the misses are written down. An icon button with no accessible name doesn't trip up
+the screen-reader persona, and neither do competing headings. A competing link changes where people go but not how
+many finish; showing that took 27 seeds per twin (p = 0.0001). [`docs/trust.md`](docs/trust.md) has the full list of
+what each part is calibrated against and where it stops.
 
 ## Usage
 
@@ -196,7 +168,8 @@ homunc recheck f-3                                    # verify a fix on the fail
 homunc changes changes.yaml                           # before/after PR showcase page
 ```
 
-Results go to `DXTS_RUNS`, else `dxts/runs` in the project.
+Results go to `DXTS_RUNS`, else `dxts/runs` in the project. Goals can also start on the iOS simulator (through an
+XCUITest driver) or the Android emulator (through adb).
 
 ### Model runners
 
@@ -207,47 +180,11 @@ or `ollama`, with that provider's key (`DXTS_ANTHROPIC_API_KEY`, `DXTS_OPENAI_AP
 
 ## What it isn't
 
-- **Not user research.** It does not replace watching real people.
+- **Not user research.** It doesn't replace watching real people use your app.
 - **Not a population estimate.** "2 of 3 runs" is a count of simulated runs, not a share of your users.
 - **Not a predictor of conversion or satisfaction.** It finds where people would struggle, and why.
 
 Every finding is a synthetic browser finding under stated limits, and every report says so.
-
-## Engineering notes
-
-- **Clean room.** Personas and reviewers run as separate CLI calls from an empty temporary folder, so they can't see
-  your repository. A canary run checks for leaks; it caught host subagents reading the git status, which is why they
-  are only a fallback.
-- **Vendor-neutral runners.** Claude Code, Codex and Gemini CLIs on their own logins, or direct API calls to
-  Anthropic, OpenAI, Gemini, OpenRouter or Ollama behind a metered ledger with a hard budget cap.
-- **Reproducible.** Scanpaths and chances are seeded; results record the commit, persona model, effort and attention
-  model, so only like is compared with like.
-- **Native apps.** Goals can start on the iOS simulator through an XCUITest driver, or on the Android emulator through
-  adb.
-- **Workspace.** A pnpm monorepo of six TypeScript packages and a private calibration bench; 434 tests across unit,
-  browser and calibration checks.
-
-```text
-packages/
-  core/         @dxts/core       types, abilities, clock, patience, text/contrast/target math, runners
-  perceive/     @dxts/perceive   Playwright session, foveation, scanpaths, saliency, scent, audit, first-click
-  cardshark/    @dxts/cardshark  pre-UI structure CLI & library, no browser or ONNX dependencies
-  peeper/       @dxts/peeper     single-screen & design-system CLI + MCP server
-  homunculus/   @dxts/homunc     persona playtest CLI + MCP server
-  dxts/         @dxts/cli        setup & doctor CLI
-bench/          @dxts/bench      calibration checks, fixture runners, mutations, triage UI (private)
-```
-
-### From a checkout
-
-```bash
-pnpm install
-pnpm dxts setup /path/to/your-project --tools cardshark,peeper --agent cursor
-pnpm typecheck      # all six packages + bench/
-pnpm test           # unit, browser, and calibration tests
-pnpm bench report   # calibration header and grid from runs/
-pnpm serve          # serves fixtures/ locally
-```
 
 ## More
 
