@@ -104,7 +104,15 @@ Tested against Kuric, Demcak & Krajcovic (IJHCI 2026): 40 humans sorting 50 bank
 
 ## Persona models are not interchangeable
 
-All numbers above use **Claude Opus 5.5**. On the same 3-seed pairs, Sonnet 5.5 (medium effort) caught 75% of Marguerite's broken twins vs. Opus's 100%, and failed **50% of fixed twins** vs. Opus's 7% (giving up on working pages). Every run records model ID, effort, and commit; a new model needs its own calibration run before comparing results.
+Models behave differently under the same limits, so every run records model ID, effort, and commit. Results on the 3-seed counted fixture gate:
+
+| Model | Recall (counted pairs) | Fixed-twin failures | Notes |
+|---|---|---|---|
+| **Claude Opus 5.5** *(low effort)* | **5 of 5** (100%) | **0%** (7% on larger batches) | Reference calibration model |
+| **Gemini 4 Neon** *(medium effort)* | **4 of 5** (80%) | **0%** (0 of 15) | 0 leaking turns across 30 runs. Passes `perception`, `input-lost`, `comprehension`, and `focus-style`. Misses `position` (footer link) at 3 seeds because it scrolls straight to the bottom on 2 of 3 seeds. |
+| **Claude Sonnet 5.5** *(medium effort)* | 75% (`marguerite`) | **50%** | Gives up on working pages; not recommended as a standalone persona. |
+
+A new model needs its own fixture run before its findings mean the same.
 
 ## Invented constants & sensitivity sweeps
 
