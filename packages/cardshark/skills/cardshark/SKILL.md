@@ -22,6 +22,8 @@ Read `*-report.md` for:
 - misgrouped, buried, and ambiguous cards;
 - **missing** wishes (in >= 1/3 of open sorts — check the code first) and **unneeded** cards.
 
+For apps with multiple sibling panels (e.g. effects, tools, inspectors), use a **two-tier layout**: lock a canonical global mapping for controls shared across panels (so independent per-panel sorts don't scatter shared concepts across different sections), and pin anchored cards before placing open-sort clusters so an anchor doesn't drag unrelated neighbours into its section. Use per-panel sorts for panel-specific controls, key-control salience, and within-section order; treat strong disagreements with a canonical rule as a naming signal, and check consistency across panels with `cardshark lint --template`.
+
 ## 4. Navigation tree, flows, paper prototypes, and decisions
 - `cardshark ia ia.yaml [--goals dxts] [--tree-test]`: lint depth, breadth, collisions, and vocabulary; `--tree-test` tests findability in the bare tree.
 - `cardshark lint panels.yaml --template template.yaml`: verify multiple panels follow one section template (no model).

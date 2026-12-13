@@ -103,7 +103,9 @@ Low-fidelity greys only. Nail down:
 1. Screen regions and reading order.
 2. Empty, loading, error, long-text, and slow-job states.
 3. **Narrow & zoomed layouts** (1280 × 800, 640 × 400 for 200% zoom, smallest real window) *now*, not last — shorten labels before hiding controls.
-4. **Dense screens (>10 controls):** Lay them out from card sorts, not hand-placement. Keep strong pairs (≥80% agreement) together, show up to 8 key controls per section, fold the rest as little as possible (personas rarely open folded rows), and paper-test against the previous layout.
+4. **Dense screens (>10 controls):** Lay them out from card sorts, not hand-placement, using a **two-tier model** when an app has many sibling panels (e.g. effects, tools, resource editors):
+   - **Tier 1 — Shared vocabulary:** Lock canonical section rules for controls that recur across panels (e.g. Scale, Condition, Surface/Paper, Registration) and verify with `cardshark lint --template`. Independent per-panel closed sorts will noisily flip shared controls between buckets and break muscle memory.
+   - **Tier 2 — Per-panel sorts:** Use card sorts for panel-specific controls, key-control salience (up to 8 visible controls per panel; ensure the primary process section isn't collapsed whole while secondary sections stay open), and within-section ordering. Pin anchored/canonical cards *before* placing open-sort clusters so an anchor (like Paper) doesn't drag unrelated neighbours (like Pressure or Grain) into its section. Keep strong non-anchored pairs (≥80% agreement) together, fold as little as possible (personas rarely open folded rows), and paper-test against the previous layout.
 5. Output a **component inventory** listing every control and its states.
 
 Run `peeper first-click` and `peeper clutter` on wireframes.
@@ -156,7 +158,7 @@ For a single new feature or workflow:
 3. Run an **open sort** on the feature's own controls (find groups, missing, unneeded).
 4. Run a **closed sort** into the app's existing sections/menus to see where users expect it (plus tree test / flow walk for workflows).
 5. Run the **name test** (`cardshark paper`) on new/renamed labels.
-6. Regenerate layout (preserving your manual overrides) and rerun touched goals.
+6. Regenerate layout (applying canonical cross-panel rules and manual overrides last), run `cardshark lint --template` if the app has sibling panels, and rerun touched goals. If a closed sort strongly disagrees with a canonical rule, treat it as a signal to check the control's name before moving it.
 
 *(~27 model calls for the sort, ~2 per task for the name test. Use `peeper layouts` to rank movable screen blocks by first click.)*
 
